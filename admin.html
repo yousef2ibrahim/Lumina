@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Lumina · System Administrator</title>
+      <link rel="icon" type="image/x-icon" href="img/logo darkmode.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }, colors: { brand: { 50: '#eef2ff', 100: '#e0e7ff', 200: '#c7d2fe', 300: '#a5b4fc', 400: '#818cf8', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 800: '#3730a3', 900: '#312e81' } } } } }
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.35);
+            border-radius: 999px
+        }
+
+        .fade-in {
+            animation: fi .2s ease-out
+        }
+
+        @keyframes fi {
+            from {
+                opacity: 0;
+                transform: translateY(4px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .pulse {
+            animation: pu 1.6s infinite
+        }
+
+        @keyframes pu {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .4
+            }
+        }
+
+        .grad-bg {
+            background: radial-gradient(1200px 500px at 10% -10%, rgba(99, 102, 241, 0.12), transparent 60%), radial-gradient(1000px 400px at 100% 0%, rgba(168, 85, 247, 0.08), transparent 60%)
+        }
+
+        .sw {
+            position: relative;
+            display: inline-block;
+            width: 36px;
+            height: 20px
+        }
+
+        .sw input {
+            opacity: 0;
+            width: 0;
+            height: 0
+        }
+
+        .sw .sl {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background: #cbd5e1;
+            transition: .25s;
+            border-radius: 999px
+        }
+
+        .sw .sl::before {
+            position: absolute;
+            content: "";
+            height: 14px;
+            width: 14px;
+            left: 3px;
+            top: 3px;
+            background: #fff;
+            transition: .25s;
+            border-radius: 50%
+        }
+
+        input:checked+.sl {
+            background: #6366f1
+        }
+
+        input:checked+.sl::before {
+            transform: translateX(16px)
+        }
+
+        .dark .sl {
+            background: #475569
+        }
+
+        .tl-line {
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #e2e8f0
+        }
+
+        .dark .tl-line {
+            background: #334155
+        }
+
+        .tab-on {
+            border-bottom: 2px solid #6366f1;
+            color: #6366f1;
+            font-weight: 600
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors">
+    <div class="flex h-screen overflow-hidden">
+
+        <aside
+            class="w-64 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col">
+            <div class="h-16 px-5 flex items-center gap-3 border-b border-slate-200 dark:border-slate-800">
+                <div
+                    class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 flex items-center justify-center shadow-lg shadow-brand-500/30">
+                   <img src="img/logo darkmode.png" alt="">
+                </div>
+                <div>
+                    <div class="font-bold text-base leading-tight">Lumina</div>
+                    <div class="text-[10px] uppercase tracking-wider text-slate-500">System Admin</div>
+                </div>
+            </div>
+            <nav class="flex-1 overflow-y-auto p-3 space-y-1">
+                <a href="#" onclick="return false"
+                    class="nav-item group flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+                    data-nav="dashboard">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2"
+                        viewBox="0 0 24 24">
+                        <path d="M3 12l9-9 9 9M5 10v10h14V10" />
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" onclick="return false"
+                    class="nav-item group flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+                    data-nav="patrons">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2"
+                        viewBox="0 0 24 24">
+                        <path
+                            d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
+                    </svg>
+                    <span>Patrons & Permissions</span>
+                </a>
+                <a href="#" onclick="return false"
+                    class="nav-item group flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+                    data-nav="security">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2"
+                        viewBox="0 0 24 24">
+                        <path
+                            d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                    </svg>
+                    <span>Security</span>
+                </a>
+            </nav>
+            <div class="p-3 border-t border-slate-200 dark:border-slate-800">
+                <div
+                    class="flex items-center gap-3 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                    <div
+                        class="w-9 h-9 rounded-full bg-gradient-to-br from-brand-500 to-pink-500 flex items-center justify-center text-white font-semibold text-sm">
+                        SA</div>
+                    <div class="flex-1 min-w-0">
+                        <div class="text-sm font-semibold truncate">Yousef Ibrahim</div>
+                        <div class="text-xs text-slate-500 truncate">Super Admin</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="flex-1 flex flex-col overflow-hidden">
+            <header
+                class="h-16 shrink-0 bg-white/70 dark:bg-slate-900/70 backdrop-blur border-b border-slate-200 dark:border-slate-800 flex items-center px-6 gap-4">
+                <div class="flex-1 max-w-md relative">
+                    <svg class="absolute top-1/2 -translate-y-1/2 left-3 w-4 h-4 text-slate-400" fill="none"
+                        stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="M21 21l-4.3-4.3" />
+                    </svg>
+                    <input id="gSearch" placeholder="Search users, roles, permissions…"
+                        class="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-brand-500 focus:bg-white dark:focus:bg-slate-900 text-sm outline-none transition" />
+                </div>
+                <div class="flex items-center gap-2">
+                    <div
+                        class="hidden md:flex items-center gap-2 text-xs text-slate-500 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-full">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 pulse"></span>
+                        <span>System Live</span><span>·</span><span id="clk">--:--:--</span>
+                    </div>
+                    <button id="bTheme"
+                        class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                        <svg id="iSun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2"
+                            viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="4" />
+                            <path
+                                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                        </svg>
+                        <svg id="iMoon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
+                            viewBox="0 0 24 24">
+                            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                        </svg>
+                    </button>
+                </div>
+            </header>
+            <div id="content" class="flex-1 overflow-y-auto grad-bg"></div>
+        </main>
+    </div>
+    <div id="modalRoot"></div>
+    <div id="toastRoot" class="fixed bottom-6 right-6 z-[100] space-y-2"></div>
+
+    <script>
+        // ===================== STATE =====================
+        const SK = 'lumina_v3';
+        const INSTS = ['Qatar National Library', 'Bibliotheca Alexandrina', 'Sharjah Archives', 'Louvre Abu Dhabi', 'KAUST Info Center', 'Amman Heritage Archive'];
+        const AVATAR_COLORS = ['from-brand-500 to-purple-600', 'from-emerald-500 to-teal-600', 'from-rose-500 to-pink-600', 'from-amber-500 to-orange-600', 'from-cyan-500 to-blue-600', 'from-indigo-500 to-violet-600'];
+
+        function getAvatarColor(id) { return AVATAR_COLORS[parseInt(id.slice(1)) % AVATAR_COLORS.length] || AVATAR_COLORS[0]; }
+
+        const SEED_ROLES = [
+            { id: 'r1', name: 'Global Admin', level: 100, description: 'Full platform access across all tenants', systemWide: true },
+            { id: 'r2', name: 'Security Operator', level: 90, description: 'Security, audit and access management', systemWide: true },
+            { id: 'r3', name: 'Tenant Admin', level: 80, description: 'Full tenant-level administration', systemWide: false },
+            { id: 'r4', name: 'Cataloger', level: 60, description: 'Cataloging and metadata management', systemWide: false },
+            { id: 'r5', name: 'Librarian', level: 50, description: 'Circulation and reference services', systemWide: false },
+            { id: 'r6', name: 'Archivist', level: 55, description: 'Archival processing and preservation', systemWide: false },
+            { id: 'r7', name: 'Museum Curator', level: 55, description: 'Collection management and exhibitions', systemWide: false },
+            { id: 'r8', name: 'OPAC User', level: 20, description: 'Public discovery portal access', systemWide: false },
+            { id: 'r9', name: 'Reader', level: 10, description: 'Read-only access to resources', systemWide: false },
+            { id: 'r10', name: 'Guest', level: 5, description: 'Limited temporary access', systemWide: false },
+        ];
+
+        const SEED_PERMS = [
+            { id: 'p1', category: 'Cataloging', key: 'catalog.create', label: 'Create Records', roles: ['r1', 'r2', 'r3', 'r4'] },
+            { id: 'p2', category: 'Cataloging', key: 'catalog.edit', label: 'Edit Records', roles: ['r1', 'r2', 'r3', 'r4'] },
+            { id: 'p3', category: 'Cataloging', key: 'catalog.delete', label: 'Delete Records', roles: ['r1', 'r2', 'r3'] },
+            { id: 'p4', category: 'Cataloging', key: 'catalog.export', label: 'Export Records', roles: ['r1', 'r2', 'r3', 'r4'] },
+            { id: 'p5', category: 'Circulation', key: 'circ.checkout', label: 'Check Out Items', roles: ['r1', 'r2', 'r3', 'r5'] },
+            { id: 'p6', category: 'Circulation', key: 'circ.return', label: 'Return Items', roles: ['r1', 'r2', 'r3', 'r5'] },
+            { id: 'p7', category: 'Circulation', key: 'circ.renew', label: 'Renew Items', roles: ['r1', 'r2', 'r3', 'r5'] },
+            { id: 'p8', category: 'Circulation', key: 'circ.fines', label: 'Manage Fines', roles: ['r1', 'r2', 'r3'] },
+            { id: 'p9', category: 'Users', key: 'users.view', label: 'View Users', roles: ['r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7'] },
+            { id: 'p10', category: 'Users', key: 'users.create', label: 'Create Users', roles: ['r1', 'r2', 'r3'] },
+            { id: 'p11', category: 'Users', key: 'users.edit', label: 'Edit Users', roles: ['r1', 'r2', 'r3'] },
+            { id: 'p12', category: 'Users', key: 'users.delete', label: 'Delete Users', roles: ['r1', 'r2'] },
+            { id: 'p13', category: 'Digital Assets', key: 'da.upload', label: 'Upload Assets', roles: ['r1', 'r2', 'r3', 'r4', 'r6', 'r7'] },
+            { id: 'p14', category: 'Digital Assets', key: 'da.manage', label: 'Manage Assets', roles: ['r1', 'r2', 'r3', 'r6', 'r7'] },
+            { id: 'p15', category: 'AI', key: 'ai.metadata', label: 'AI Metadata Extraction', roles: ['r1', 'r2', 'r3', 'r4'] },
+            { id: 'p16', category: 'AI', key: 'ai.search', label: 'AI-Powered Search', roles: ['r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7'] },
+            { id: 'p17', category: 'Reports', key: 'reports.view', label: 'View Reports', roles: ['r1', 'r2', 'r3', 'r4'] },
+            { id: 'p18', category: 'Reports', key: 'reports.export', label: 'Export Reports', roles: ['r1', 'r2', 'r3'] },
+            { id: 'p19', category: 'System', key: 'system.config', label: 'System Configuration', roles: ['r1'] },
+            { id: 'p20', category: 'System', key: 'system.audit', label: 'View Audit Logs', roles: ['r1', 'r2'] },
+            { id: 'p21', category: 'System', key: 'system.tenants', label: 'Manage Tenants', roles: ['r1'] },
+            { id: 'p22', category: 'Archival', key: 'archive.process', label: 'Process Archival Materials', roles: ['r1', 'r2', 'r3', 'r6'] },
+            { id: 'p23', category: 'Archival', key: 'archive.preserve', label: 'Digital Preservation', roles: ['r1', 'r2', 'r3', 'r6'] },
+            { id: 'p24', category: 'OPAC', key: 'opac.search', label: 'OPAC Search', roles: ['r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r8', 'r9', 'r10'] },
+            { id: 'p25', category: 'OPAC', key: 'opac.reserve', label: 'Place Reservations', roles: ['r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r8', 'r9'] },
+        ];
+
+        function makeUsers() {
+            const n = [
+                { nm: 'Lina Abdelrahman', em: 'lina.a@alexlibrary.eg', inst: 'Bibliotheca Alexandrina', role: 'r5', av: 'LA' },
+                { nm: 'Dr. Salma Hassan', em: 's.hassan@lumina.os', inst: 'Lumina HQ', role: 'r2', av: 'SH' },
+                { nm: 'Omar El-Hady', em: 'omar.e@lumina.os', inst: 'Lumina HQ', role: 'r2', av: 'OE' },
+                { nm: 'Fatima Al-Mansouri', em: 'fatima@qnl.qa', inst: 'Qatar National Library', role: 'r3', av: 'FA' },
+                { nm: 'Ahmad Khaled', em: 'ahmad.k@qnl.qa', inst: 'Qatar National Library', role: 'r4', av: 'AK' },
+                { nm: 'Noor Al-Shamsi', em: 'noor@shj.ae', inst: 'Sharjah Archives', role: 'r6', av: 'NS' },
+                { nm: 'Youssef Ibrahim', em: 'youssef@bibalex.org', inst: 'Bibliotheca Alexandrina', role: 'r4', av: 'YI' },
+                { nm: 'Mariam Sultan', em: 'mariam@lad.ae', inst: 'Louvre Abu Dhabi', role: 'r7', av: 'MS' },
+                { nm: 'Hassan Ali', em: 'hassan@kaust.edu.sa', inst: 'KAUST Info Center', role: 'r5', av: 'HA' },
+                { nm: 'Rania Mahmoud', em: 'rania@ammanheritage.jo', inst: 'Amman Heritage Archive', role: 'r6', av: 'RM' },
+                { nm: 'Khaled Nasser', em: 'khaled@qnl.qa', inst: 'Qatar National Library', role: 'r5', av: 'KN' },
+                { nm: 'Dina Youssef', em: 'dina@bibalex.org', inst: 'Bibliotheca Alexandrina', role: 'r8', av: 'DY' },
+            ];
+            return n.map((x, i) => {
+                const now = Date.now();
+                const lastLogin = i === 5 ? new Date(now - 90 * 86400000).toISOString() : i === 9 ? new Date(now - 60 * 86400000).toISOString() : new Date(now - Math.random() * 5 * 86400000).toISOString();
+                return {
+                    id: 'u' + (i + 1), name: x.nm, email: x.em, institution: x.inst, roleId: x.role,
+                    status: i === 5 ? 'suspended' : i === 9 ? 'inactive' : 'active',
+                    mfa: i === 2 || i === 9 ? false : true,
+                    riskScore: i === 2 ? 85 : i === 5 ? 45 : i < 4 ? 12 : Math.floor(Math.random() * 30) + 5,
+                    lastLogin, lastLogin,
+                    createdAt: '2024-06-' + String(10 + i).padStart(2, '0') + 'T09:00:00Z',
+                    sessions: [
+                        { id: 's' + i + 'a', device: 'MacBook Pro · Chrome', ip: '192.168.' + (10 + i) + '.' + (40 + i), location: i < 3 ? 'Cairo, EG' : i < 6 ? 'Doha, QA' : 'Abu Dhabi, AE', started: new Date(now - Math.random() * 3600000).toISOString(), current: i === 0 },
+                        ...(i < 3 ? [{ id: 's' + i + 'b', device: 'iPhone · Safari', ip: '10.0.0.' + (50 + i), location: i < 3 ? 'Alexandria, EG' : 'Doha, QA', started: new Date(now - 2 * 3600000).toISOString(), current: false }] : []),
+                    ],
+                    timeline: [
+                        { type: 'login', text: 'Successful Login', detail: 'MacBook Pro · IP 192.168.' + (10 + i) + '.' + (40 + i), time: '2 mins ago' },
+                        { type: 'access', text: 'Document Accessed', detail: '"Q3 Library Archives.pdf"', time: '1 hour ago' },
+                        { type: 'mfa', text: 'MFA Challenge Passed', detail: 'Authenticator App', time: 'Yesterday, 09:15 AM' },
+                        { type: 'password', text: 'Password Changed', detail: 'Via self-service portal', time: '45 days ago' },
+                    ],
+                    passwordChanged: new Date(now - 45 * 86400000).toISOString(),
+                };
+            });
+        }
+
+        function makePolicies() {
+            return [
+                { id: 'ap1', name: 'Password Policy', description: 'Minimum 12 chars, 90-day rotation', type: 'password', rules: { minLength: 12, requireUpper: true, requireLower: true, requireNumbers: true, requireSpecial: true, maxAge: 90 }, enabled: true },
+                { id: 'ap2', name: 'Login Rate Limit', description: 'Max 5 failed attempts before lockout', type: 'rate-limit', rules: { maxAttempts: 5, lockoutMinutes: 30, windowMinutes: 15 }, enabled: true },
+                { id: 'ap3', name: 'Session Timeout', description: 'Auto-logout after 30 min inactivity', type: 'session', rules: { idleTimeout: 30, absoluteTimeout: 480, concurrentSessions: 3 }, enabled: true },
+                { id: 'ap4', name: 'IP Allowlist (Enterprise)', description: 'Restrict admin access to known IPs', type: 'network', rules: { allowedIps: ['10.0.0.0/8', '172.16.0.0/12', '192.168.1.0/24'], denyAllOthers: false }, enabled: false },
+                { id: 'ap5', name: 'Geographic Restriction', description: 'Block logins from high-risk regions', type: 'geography', rules: { blockedCountries: [] }, enabled: true },
+            ];
+        }
+
+        function loadState() {
+            try {
+                const r = localStorage.getItem(SK);
+                if (!r) return initState();
+                const p = JSON.parse(r);
+                return initState(p);
+            } catch (e) { return initState(); }
+        }
+
+        function initState(overrides) {
+            return {
+                theme: 'dark',
+                nav: 'dashboard',
+                subTab: 'users',
+                detailUser: null,
+                roles: overrides?.roles || [...SEED_ROLES],
+                permissions: overrides?.permissions || [...SEED_PERMS],
+                users: overrides?.users || makeUsers(),
+                policies: overrides?.policies || makePolicies(),
+                auditLog: overrides?.auditLog || [
+                    { id: 'a1', action: 'session.login', by: 'Yousef Ibrahim', meta: 'Super admin login', at: new Date(Date.now() - 300000).toISOString() },
+                    { id: 'a2', action: 'user.created', by: 'Yousef Ibrahim', meta: 'Khaled Nasser', at: new Date(Date.now() - 3600000).toISOString() },
+                    { id: 'a3', action: 'role.updated', by: 'Yousef Ibrahim', meta: 'Librarian permissions changed', at: new Date(Date.now() - 7200000).toISOString() },
+                    { id: 'a4', action: 'policy.enabled', by: 'Yousef Ibrahim', meta: 'Password Policy', at: new Date(Date.now() - 86400000).toISOString() },
+                ],
+                ...(overrides || {})
+            };
+        }
+
+        let S = loadState();
+        function save() { localStorage.setItem(SK, JSON.stringify(S)); }
+
+        // ===================== HELPERS =====================
+        const $ = (s, r = document) => r.querySelector(s);
+        const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+        function uid(p) { return p + '_' + Math.random().toString(36).slice(2, 8); }
+        function ago(d) { const s = Math.floor((Date.now() - new Date(d)) / 1000); if (!isFinite(s)) return 'Never'; if (s < 60) return s + 's ago'; if (s < 3600) return Math.floor(s / 60) + 'm ago'; if (s < 86400) return Math.floor(s / 3600) + 'h ago'; return Math.floor(s / 86400) + 'd ago'; }
+        function riskColor(r) { return r >= 70 ? 'bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300' : r >= 40 ? 'bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300' : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'; }
+        function riskLabel(r) { return r >= 70 ? 'High' : r >= 40 ? 'Medium' : 'Low'; }
+        function statusColor(s) { return s === 'active' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300' : s === 'suspended' ? 'bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300' : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'; }
+        function roleColor(rid) {
+            const m = { r1: 'bg-purple-100 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300', r2: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300', r3: 'bg-blue-100 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300', r4: 'bg-cyan-100 text-cyan-700 dark:bg-cyan-950/60 dark:text-cyan-300', r5: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300', r6: 'bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300', r7: 'bg-pink-100 text-pink-700 dark:bg-pink-950/60 dark:text-pink-300', r8: 'bg-slate-100 text-slate-600', r9: 'bg-slate-100 text-slate-500', r10: 'bg-slate-100 text-slate-500' };
+            return m[rid] || m.r9;
+        }
+        function getRole(rid) { return S.roles.find(r => r.id === rid); }
+
+        function toast(msg, kind = 'success') {
+            const c = { success: 'bg-emerald-500', error: 'bg-rose-500', info: 'bg-brand-500', warning: 'bg-amber-500' };
+            const el = document.createElement('div');
+            el.className = `fade-in px-4 py-3 rounded-xl ${c[kind] || c.info} text-white text-sm shadow-xl flex items-center gap-2 min-w-[220px]`;
+            el.textContent = msg;
+            $('#toastRoot').appendChild(el);
+            setTimeout(() => { el.style.opacity = '0'; el.style.transition = '.3s'; }, 2500);
+            setTimeout(() => el.remove(), 2900);
+        }
+
+        function addAudit(action, meta) {
+            S.auditLog.unshift({ id: uid('a'), action, by: 'Yousef Ibrahim', meta, at: new Date().toISOString() });
+            if (S.auditLog.length > 200) S.auditLog.length = 200;
+            save();
+        }
+
+        function modal({ title, body, actions = [] }) {
+            const root = $('#modalRoot');
+            let actionHandlers = {};
+            const btnsHtml = actions.map((a, i) => `<button class="px-4 py-2 rounded-lg text-sm font-medium ${a.class || 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700'} modal-btn" data-midx="${i}">${a.label}</button>`).join('');
+            root.innerHTML = `
+    <div class="fixed inset-0 z-50 flex items-center justify-center p-4 fade-in modal-overlay">
+      <div class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm modal-close"></div>
+      <div class="relative bg-white dark:bg-slate-900 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden border border-slate-200 dark:border-slate-800 flex flex-col">
+        <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+          <h3 class="font-semibold text-lg">${title}</h3>
+          <button class="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 modal-close"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+        </div>
+        <div class="px-6 py-5 overflow-y-auto modal-body">${body}</div>
+        ${btnsHtml ? `<div class="px-6 py-4 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2">${btnsHtml}</div>` : ''}
+      </div>
+    </div>`;
+            const close = () => { root.innerHTML = ''; };
+            root.querySelectorAll('.modal-close').forEach(b => b.addEventListener('click', close));
+            root.querySelectorAll('.modal-btn').forEach(b => {
+                const idx = parseInt(b.dataset.midx);
+                b.addEventListener('click', async () => {
+                    if (actions[idx] && actions[idx].onClick) {
+                        const res = await actions[idx].onClick(root);
+                        if (res !== false) close();
+                    } else close();
+                });
+            });
+            return close;
+        }
+
+        // ===================== NAVIGATION =====================
+        function setNav(n) {
+            S.nav = n;
+            S.subTab = n === 'patrons' ? (S.subTab || 'users') : 'users';
+            save();
+            updateNavUI();
+            render();
+        }
+
+        function setSubTab(t) {
+            S.subTab = t;
+            save();
+            render();
+        }
+
+        function updateNavUI() {
+            document.querySelectorAll('.nav-item').forEach(a => {
+                const active = a.dataset.nav === S.nav;
+                a.classList.toggle('bg-brand-500/10', active);
+                a.classList.toggle('text-brand-600', active);
+                a.classList.toggle('dark:text-brand-400', active);
+                a.classList.toggle('text-slate-500', !active);
+            });
+        }
+
+        // ===================== RENDER =====================
+        function render() {
+            const c = $('#content');
+            c.classList.remove('fade-in'); void c.offsetWidth; c.classList.add('fade-in');
+            if (S.nav === 'dashboard') renderDashboard();
+            else if (S.nav === 'patrons') renderPatrons();
+            else if (S.nav === 'security') renderSecurity();
+            updateNavUI();
+        }
+
+        // ===================== DASHBOARD =====================
+        function renderDashboard() {
+            const total = S.users.length;
+            const active = S.users.filter(u => u.status === 'active').length;
+            const mfa = S.users.filter(u => u.mfa).length;
+            const mfaPct = total ? Math.round(mfa / total * 100) : 0;
+            const totalSessions = S.users.reduce((s, u) => s + u.sessions.length, 0);
+            const highRisk = S.users.filter(u => u.riskScore >= 70).length;
+
+            $('#content').innerHTML = `
+  <div class="p-6 lg:p-8 space-y-6 max-w-[1600px] mx-auto">
+    <div class="flex items-end justify-between flex-wrap gap-4">
+      <div>
+        <h1 class="text-2xl font-bold">Dashboard: Real-time Metrics & Resource Analytics</h1>
+        <p class="text-sm text-slate-500 mt-1">Platform-wide overview and key performance indicators</p>
+      </div>
+      <div class="flex items-center gap-2 text-xs text-slate-500 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-4 py-2 rounded-lg">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 pulse"></span>
+        Last synced: ${new Date().toLocaleTimeString()}
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      ${kpi('Total Patrons', total, '+3 this month', 'from-emerald-500 to-teal-500', 'M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75')}
+      ${kpi('Active Now', active, active + ' of ' + total, 'from-brand-500 to-indigo-500', 'M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z')}
+      ${kpi('MFA Adoption', mfaPct + '%', mfa + ' enrolled', 'from-purple-500 to-pink-500', 'M9 12l2 2 4-4M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z')}
+      ${kpi('Sessions', totalSessions, highRisk ? '<span class="text-rose-500">' + highRisk + ' high risk</span>' : 'All clear', 'from-amber-500 to-orange-500', 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z')}
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-4">
+      <div class="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6">
+        <h3 class="font-semibold mb-4">Risk Distribution</h3>
+        <div class="space-y-3">
+          <div class="flex items-center gap-3"><span class="text-xs w-12 text-slate-500">Low</span><div class="flex-1 h-6 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-emerald-500 rounded-full flex items-center justify-end pr-2 text-[10px] text-white font-bold" style="width:${total ? Math.round(S.users.filter(u => u.riskScore < 40).length / total * 100) : 0}%">${S.users.filter(u => u.riskScore < 40).length}</div></div></div>
+          <div class="flex items-center gap-3"><span class="text-xs w-12 text-slate-500">Medium</span><div class="flex-1 h-6 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-amber-500 rounded-full flex items-center justify-end pr-2 text-[10px] text-white font-bold" style="width:${total ? Math.round(S.users.filter(u => u.riskScore >= 40 && u.riskScore < 70).length / total * 100) : 0}%">${S.users.filter(u => u.riskScore >= 40 && u.riskScore < 70).length}</div></div></div>
+          <div class="flex items-center gap-3"><span class="text-xs w-12 text-slate-500">High</span><div class="flex-1 h-6 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-rose-500 rounded-full flex items-center justify-end pr-2 text-[10px] text-white font-bold" style="width:${total ? Math.round(S.users.filter(u => u.riskScore >= 70).length / total * 100) : 0}%">${S.users.filter(u => u.riskScore >= 70).length}</div></div></div>
+        </div>
+      </div>
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6">
+        <h3 class="font-semibold mb-1">Quick Actions</h3>
+        <p class="text-xs text-slate-500 mb-4">Common admin tasks</p>
+        <div class="space-y-2">
+          <button onclick="setNav('patrons');setSubTab('users')" class="w-full text-left px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm transition flex items-center gap-3"><svg class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M8.5 11a4 4 0 100-8 4 4 0 000 8M20 8v6M23 11h-6"/></svg>add user</button>
+          <button onclick="setNav('patrons');setSubTab('roles')" class="w-full text-left px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm transition flex items-center gap-3"><svg class="w-4 h-4 text-purple-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>Manage Roles</button>
+          <button onclick="setNav('security')" class="w-full text-left px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm transition flex items-center gap-3"><svg class="w-4 h-4 text-rose-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>Security Policies</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div><h3 class="font-semibold">Recent Audit Activity</h3><p class="text-xs text-slate-500 mt-0.5">Latest platform events</p></div>
+        <button onclick="setNav('security')" class="text-xs text-brand-600 dark:text-brand-400 font-medium hover:underline">View All →</button>
+      </div>
+      <table class="w-full text-sm">
+        <thead class="bg-slate-50 dark:bg-slate-800/50 text-xs uppercase tracking-wider text-slate-500">
+          <tr><th class="text-left px-6 py-3 font-medium">Time</th><th class="text-left px-6 py-3 font-medium">Event</th><th class="text-left px-6 py-3 font-medium">Actor</th><th class="text-left px-6 py-3 font-medium">Details</th></tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+          ${S.auditLog.slice(0, 5).map(a => `<tr><td class="px-6 py-3 text-xs font-mono text-slate-500">${ago(a.at)}</td><td class="px-6 py-3"><span class="text-xs px-2 py-1 rounded bg-brand-50 text-brand-700 dark:bg-brand-950/60 dark:text-brand-300 font-mono">${a.action}</span></td><td class="px-6 py-3 text-xs">${a.by}</td><td class="px-6 py-3 text-xs text-slate-500">${a.meta}</td></tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+        }
+
+        function kpi(label, value, delta, grad, path) {
+            return `<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 relative overflow-hidden">
+    <div class="absolute -top-4 -right-4 w-24 h-24 rounded-full bg-gradient-to-br ${grad} opacity-10"></div>
+    <div class="flex items-start justify-between">
+      <div><div class="text-xs uppercase tracking-wider text-slate-500 font-medium">${label}</div><div class="text-3xl font-bold mt-2">${value}</div><div class="text-xs text-emerald-600 dark:text-emerald-400 mt-1 font-medium">${delta}</div></div>
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${grad} flex items-center justify-center text-white shadow-lg"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="${path}"/></svg></div>
+    </div>
+  </div>`;
+        }
+
+        // ===================== PATRONS & PERMISSIONS =====================
+        function renderPatrons() {
+            const c = $('#content');
+            c.innerHTML = `
+  <div class="flex h-full">
+    <div class="flex-1 overflow-y-auto scrollbar-thin p-6 space-y-5">
+      <div class="flex items-end justify-between flex-wrap gap-4">
+        <div><h1 class="text-2xl font-bold">Patrons & Permissions</h1><p class="text-sm text-slate-500 mt-1">Manage users, roles, permissions and access controls</p></div>
+        <button id="btnInvite" class="px-4 py-2 rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-sm font-medium shadow-lg shadow-brand-500/20 transition flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M8.5 11a4 4 0 100-8 4 4 0 000 8M20 8v6M23 11h-6"/></svg>
+          add user
+        </button>
+      </div>
+
+      <div class="flex gap-6 border-b border-slate-200 dark:border-slate-800">
+        ${[
+                    ['users', 'Users'], ['roles', 'Roles'], ['permissions', 'Permissions'],
+                    ['policies', 'Access Policies'], ['mfa', 'MFA'], ['sessions', 'Sessions']
+                ].map(([id, label]) => `<button data-subtab="${id}" class="subtab-btn px-2 pb-3 text-sm font-medium ${S.subTab === id ? 'tab-on' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'} transition">${label}</button>`).join('')}
+      </div>
+
+      <div id="subtabContent" class="fade-in"></div>
+    </div>
+    <div id="detailPanel" class="w-96 shrink-0 bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 overflow-y-auto scrollbar-thin"></div>
+  </div>`;
+            bindSubtabs();
+            renderSubtab();
+            if (S.detailUser) renderDetailPanel(S.detailUser);
+        }
+
+        function bindSubtabs() {
+            $$('.subtab-btn').forEach(b => b.addEventListener('click', () => { S.subTab = b.dataset.subtab; S.detailUser = null; save(); renderSubtab(); $('#detailPanel').innerHTML = `<div class="flex items-center justify-center h-full text-slate-400 text-sm p-6 text-center"><svg class="w-12 h-12 mx-auto mb-3 opacity-30" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0"/></svg><div>Select a user to view details</div></div>`; }));
+        }
+
+        function renderSubtab() {
+            const cont = $('#subtabContent');
+            if (!cont) return;
+            switch (S.subTab) {
+                case 'users': renderUsersTable(cont); break;
+                case 'roles': renderRolesView(cont); break;
+                case 'permissions': renderPermissionsView(cont); break;
+                case 'policies': renderPoliciesView(cont); break;
+                case 'mfa': renderMFAView(cont); break;
+                case 'sessions': renderSessionsView(cont); break;
+            }
+        }
+
+        // ---- USERS SUBTAB ----
+        function renderUsersTable(container) {
+            const active = S.users.filter(u => u.status === 'active').length;
+            const mfaU = S.users.filter(u => u.mfa).length;
+            const mfaPct = S.users.length ? Math.round(mfaU / S.users.length * 100) : 0;
+
+            container.innerHTML = `
+  <div class="flex flex-wrap items-center gap-3">
+    <div class="flex items-center gap-2 text-xs text-slate-500 font-medium uppercase tracking-wider">Filters:</div>
+    <select id="fRole" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs outline-none focus:border-brand-500">
+      <option value="">All Roles</option>${S.roles.map(r => `<option value="${r.id}">${r.name}</option>`).join('')}
+    </select>
+    <select id="fInst" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs outline-none focus:border-brand-500">
+      <option value="">All Institutions</option>${[...new Set(S.users.map(u => u.institution))].map(i => `<option value="${i}">${i}</option>`).join('')}
+    </select>
+    <select id="fMFA" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs outline-none focus:border-brand-500">
+      <option value="">MFA Status</option><option value="yes">Enrolled</option><option value="no">Not Enrolled</option>
+    </select>
+    <select id="fRisk" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs outline-none focus:border-brand-500">
+      <option value="">Risk Score</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option>
+    </select>
+    <div class="flex-1"></div>
+    <div class="flex items-center gap-4 text-xs">
+      <div class="text-right"><span class="font-bold text-base">${S.users.length}</span> <span class="text-slate-500">Total</span></div>
+      <div class="w-px h-5 bg-slate-300 dark:bg-slate-700"></div>
+      <div class="text-right"><span class="font-bold text-base">${mfaPct}%</span> <span class="text-slate-500">MFA</span></div>
+    </div>
+  </div>
+  <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
+    <table class="w-full text-sm">
+      <thead class="bg-slate-50 dark:bg-slate-800/50 text-xs uppercase tracking-wider text-slate-500">
+        <tr><th class="text-left px-5 py-3 font-medium">User</th><th class="text-left px-5 py-3 font-medium">Institution</th><th class="text-left px-5 py-3 font-medium">Role</th><th class="text-left px-5 py-3 font-medium">Status</th><th class="text-center px-5 py-3 font-medium">MFA</th><th class="text-left px-5 py-3 font-medium">Risk</th><th class="text-left px-5 py-3 font-medium">Last Login</th></tr>
+      </thead>
+      <tbody id="userTBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+    </table>
+  </div>`;
+
+            const doFilter = () => {
+                const q = $('#gSearch')?.value?.toLowerCase() || '';
+                const fr = $('#fRole')?.value || '';
+                const fi = $('#fInst')?.value || '';
+                const fm = $('#fMFA')?.value || '';
+                const frs = $('#fRisk')?.value || '';
+                const filtered = S.users.filter(u => {
+                    if (q && !(u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q) || u.institution.toLowerCase().includes(q))) return false;
+                    if (fr && u.roleId !== fr) return false;
+                    if (fi && u.institution !== fi) return false;
+                    if (fm === 'yes' && !u.mfa) return false;
+                    if (fm === 'no' && u.mfa) return false;
+                    if (frs === 'low' && u.riskScore >= 40) return false;
+                    if (frs === 'medium' && (u.riskScore < 40 || u.riskScore >= 70)) return false;
+                    if (frs === 'high' && u.riskScore < 70) return false;
+                    return true;
+                });
+                const tbody = $('#userTBody');
+                if (!tbody) return;
+                tbody.innerHTML = filtered.map(u => {
+                    const r = getRole(u.roleId);
+                    return `<tr data-uid="${u.id}" class="cursor-pointer hover:bg-brand-50/50 dark:hover:bg-slate-800/40 transition ${S.detailUser === u.id ? 'bg-brand-50 dark:bg-slate-800/60' : ''}">
+        <td class="px-5 py-3"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-lg bg-gradient-to-br ${getAvatarColor(u.id)} flex items-center justify-center text-white text-xs font-bold">${u.av}</div><div><div class="font-medium text-sm">${u.name}</div><div class="text-xs text-slate-500">${u.email}</div></div></div></td>
+        <td class="px-5 py-3 text-sm text-slate-600 dark:text-slate-400">${u.institution}</td>
+        <td class="px-5 py-3"><span class="text-xs px-2 py-1 rounded-full font-medium ${roleColor(u.roleId)}">${r ? r.name : '—'}</span></td>
+        <td class="px-5 py-3"><span class="text-xs px-2 py-1 rounded-full font-medium ${statusColor(u.status)}">${u.status}</span></td>
+        <td class="px-5 py-3 text-center"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full ${u.mfa ? 'bg-emerald-100 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400' : 'bg-rose-100 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400'}"><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">${u.mfa ? '<path d="M5 13l4 4L19 7"/>' : '<path d="M18 6L6 18M6 6l12 12"/>'}</svg></span></td>
+        <td class="px-5 py-3"><span class="text-xs px-2 py-1 rounded-full font-medium ${riskColor(u.riskScore)}">${riskLabel(u.riskScore)} (${u.riskScore})</span></td>
+        <td class="px-5 py-3 text-xs text-slate-500">${ago(u.lastLogin)}</td>
+      </tr>`;
+                }).join('');
+
+                tbody.querySelectorAll('tr').forEach(tr => {
+                    tr.addEventListener('click', () => {
+                        const uid2 = tr.dataset.uid;
+                        S.detailUser = S.detailUser === uid2 ? null : uid2;
+                        save();
+                        renderSubtab();
+                        if (S.detailUser) renderDetailPanel(S.detailUser);
+                        else $('#detailPanel').innerHTML = `<div class="flex items-center justify-center h-full text-slate-400 text-sm p-6 text-center"><svg class="w-12 h-12 mx-auto mb-3 opacity-30" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0"/></svg><div>Select a user to view details</div></div>`;
+                    });
+                });
+            };
+
+            $('#fRole').onchange = $('#fInst').onchange = $('#fMFA').onchange = $('#fRisk').onchange = doFilter;
+            $('#btnInvite').onclick = () => inviteUser();
+            doFilter();
+        }
+
+        function renderDetailPanel(userId) {
+            const u = S.users.find(x => x.id === userId);
+            const dp = $('#detailPanel');
+            if (!u || !dp) return;
+            const r = getRole(u.roleId);
+            dp.innerHTML = `
+  <div class="p-5 space-y-5">
+    <div class="flex items-center justify-between">
+      <span class="text-xs text-slate-500 font-medium">USER DETAIL</span>
+      <button id="btnCloseDetail" class="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="flex items-center gap-4">
+      <div class="w-14 h-14 rounded-xl bg-gradient-to-br ${getAvatarColor(u.id)} flex items-center justify-center text-white text-lg font-bold">${u.av}</div>
+      <div class="flex-1 min-w-0">
+        <div class="font-bold text-base truncate">${u.name}</div>
+        <div class="text-xs text-slate-500 truncate">${u.email}</div>
+        <div class="flex gap-2 mt-2">
+          <span class="text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800">${r ? r.name : '—'}</span>
+          <span class="text-xs px-2 py-0.5 rounded-full font-medium ${statusColor(u.status)}">${u.status}</span>
+        </div>
+      </div>
+    </div>
+    <div class="flex gap-2">
+      <button class="detail-btn detail-edit flex-1 px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-medium transition flex items-center justify-center gap-1.5"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Edit</button>
+      <button class="detail-btn detail-reset flex-1 px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-medium transition flex items-center justify-center gap-1.5"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>Reset</button>
+      <button class="detail-btn detail-toggle flex-1 px-3 py-2 rounded-lg ${u.status === 'suspended' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300'} hover:opacity-80 text-xs font-medium transition flex items-center justify-center gap-1.5"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 10h4M10 14h4"/></svg>${u.status === 'suspended' ? 'Resume' : 'Suspend'}</button>
+    </div>
+    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+      <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">Security Overview</div>
+      <div class="grid grid-cols-2 gap-3 text-sm">
+        <div><div class="text-xs text-slate-500">Risk Score</div><div class="font-semibold mt-0.5 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full ${u.riskScore >= 70 ? 'bg-rose-500' : u.riskScore >= 40 ? 'bg-amber-500' : 'bg-emerald-500'}"></span>${riskLabel(u.riskScore)} (${u.riskScore})</div></div>
+        <div><div class="text-xs text-slate-500">MFA Status</div><div class="font-semibold mt-0.5 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full ${u.mfa ? 'bg-emerald-500' : 'bg-rose-500'}"></span>${u.mfa ? 'Enrolled' : 'Not Enrolled'}</div></div>
+      </div>
+      <div class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-700">
+        <div class="text-xs text-slate-500">Last Password Change</div>
+        <div class="text-sm font-medium mt-0.5">${ago(u.passwordChanged)}</div>
+        <div class="text-xs ${Math.floor((Date.now() - new Date(u.passwordChanged)) / 86400000) > 90 ? 'text-amber-600' : 'text-emerald-600'} font-medium mt-0.5">${Math.floor((Date.now() - new Date(u.passwordChanged)) / 86400000) > 90 ? '⚠ Overdue — requires change' : '✓ Compliant (90-day policy)'}</div>
+      </div>
+    </div>
+    <div>
+      <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Active Sessions</div>
+      <div class="space-y-2">
+        ${u.sessions.map(s => `
+          <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2"><svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span class="text-sm font-medium">${s.device}</span></div>
+              ${s.current ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-brand-100 text-brand-700 dark:bg-brand-950 dark:text-brand-300 font-medium">Current</span>' : ''}
+            </div>
+            <div class="text-xs text-slate-500 mt-1">IP: ${s.ip} (${s.location})</div>
+            <div class="text-xs text-slate-500">Started: ${new Date(s.started).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</div>
+            ${!s.current ? `<button data-revoke="${s.id}" class="mt-2 text-xs text-rose-600 hover:text-rose-700 font-medium">Revoke Session</button>` : ''}
+          </div>
+        `).join('')}
+        ${u.sessions.length === 0 ? '<div class="text-xs text-slate-400">No active sessions</div>' : ''}
+      </div>
+    </div>
+    <div>
+      <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">Security Timeline</div>
+      <div class="relative space-y-0">
+        <div class="tl-line"></div>
+        ${u.timeline.slice(0, 4).map(t => `
+          <div class="relative pl-8 py-2">
+            <div class="absolute left-[11px] top-3 w-3 h-3 rounded-full border-2 ${t.type === 'login' ? 'border-emerald-500 bg-emerald-500' : t.type === 'mfa' ? 'border-brand-500 bg-brand-500' : t.type === 'password' ? 'border-purple-500 bg-purple-500' : 'border-slate-400 bg-slate-400'}"></div>
+            <div class="text-sm font-medium">${t.text}</div>
+            <div class="text-xs text-slate-500 mt-0.5">${t.detail}</div>
+            <div class="text-xs text-slate-400 mt-0.5">${t.time}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  </div>`;
+
+            // Bind detail panel buttons
+            $('#btnCloseDetail')?.addEventListener('click', () => { S.detailUser = null; save(); render(); });
+            dp.querySelector('.detail-edit')?.addEventListener('click', () => editUser(u));
+            dp.querySelector('.detail-reset')?.addEventListener('click', () => {
+                modal({
+                    title: 'Reset Password', body: `<p class="text-sm text-slate-600 dark:text-slate-300">Send a password reset link to <strong>${u.email}</strong>?</p><p class="text-xs text-slate-500 mt-2">The user will receive an email with a one-time link to set a new password.</p>`, actions: [
+                        { id: 'c', label: 'Cancel' },
+                        { id: 's', label: 'Send Reset Link', class: 'bg-brand-500 hover:bg-brand-600 text-white', onClick: () => { toast('Password reset link sent to ' + u.email); u.timeline.unshift({ type: 'password', text: 'Password Reset Requested', detail: 'Via admin action', time: 'Just now' }); addAudit('user.reset', { email: u.email }); save(); render(); } }
+                    ]
+                });
+            });
+            dp.querySelector('.detail-toggle')?.addEventListener('click', () => {
+                const suspending = u.status !== 'suspended';
+                u.status = suspending ? 'suspended' : 'active';
+                u.timeline.unshift({ type: 'login', text: suspending ? 'Account Suspended' : 'Account Resumed', detail: 'Via admin action', time: 'Just now' });
+                addAudit('user.status', { name: u.name, status: u.status });
+                save(); render(); toast(`${u.name} ${u.status}`);
+            });
+            dp.querySelectorAll('[data-revoke]').forEach(b => b.addEventListener('click', e => {
+                e.stopPropagation();
+                u.sessions = u.sessions.filter(s => s.id !== b.dataset.revoke);
+                addAudit('session.revoke', { sessionId: b.dataset.revoke, user: u.email });
+                save(); render(); toast('Session revoked');
+            }));
+        }
+
+        function inviteUser() {
+            modal({
+                title: 'add user', body: `
+    <form id="inviteForm" class="space-y-4">
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="text-xs font-medium text-slate-600 dark:text-slate-400">Full Name *</label><input required name="name" class="mt-1 w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-brand-500"/></div>
+        <div><label class="text-xs font-medium text-slate-600 dark:text-slate-400">Email *</label><input required type="email" name="email" class="mt-1 w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-brand-500"/></div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="text-xs font-medium text-slate-600 dark:text-slate-400">Institution *</label>
+          <select required name="institution" class="mt-1 w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-brand-500">
+            ${INSTS.map(i => `<option value="${i}">${i}</option>`).join('')}
+          </select>
+        </div>
+        <div><label class="text-xs font-medium text-slate-600 dark:text-slate-400">Role *</label>
+          <select required name="roleId" class="mt-1 w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-brand-500">
+            ${S.roles.map(r => `<option value="${r.id}">${r.name}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div class="flex items-center gap-2"><input type="checkbox" id="invMFA" name="mfa" class="accent-brand-500"/><label for="invMFA" class="text-sm">Require MFA enrollment</label></div>
+    </form>`, actions: [
+                    { id: 'c', label: 'Cancel' },
+                    {
+                        id: 's', label: 'Send', class: 'bg-brand-500 hover:bg-brand-600 text-white', onClick: () => {
+                            const f = $('#inviteForm'); if (!f.checkValidity()) { f.reportValidity(); return false; }
+                            const d = Object.fromEntries(new FormData(f));
+                            const av = d.name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
+                            S.users.push({ id: uid('u'), name: d.name, email: d.email, institution: d.institution, roleId: d.roleId, status: 'active', mfa: !!d.mfa, riskScore: 0, lastLogin: new Date().toISOString(), createdAt: new Date().toISOString(), sessions: [], timeline: [{ type: 'login', text: 'Invitation Sent', detail: 'Via admin action', time: 'Just now' }], passwordChanged: new Date().toISOString(), av });
+                            addAudit('user.invited', { email: d.email, name: d.name });
+                            save(); render(); toast('Invitation sent to ' + d.email);
+                        }
+                    }
+                ]
+            });
+        }
+
+        function editUser(u) {
+            modal({
+                title: 'Edit User', body: `
+    <form id="editUForm" class="space-y-4">
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="text-xs font-medium text-slate-600 dark:text-slate-400">Full Name</label><input required name="name" value="${u.name}" class="mt-1 w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-brand-500"/></div>
+        <div><label class="text-xs font-medium text-slate-600 dark:text-slate-400">Email</label><input required type="email" name="email" value="${u.email}" class="mt-1 w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-brand-500"/></div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="text-xs font-medium text-slate-600 dark:text-slate-400">Institution</label>
+          <select name="institution" class="mt-1 w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-brand-500">
+            ${INSTS.map(i => `<option value="${i}" ${i === u.institution ? 'selected' : ''}>${i}</option>`).join('')}
+          </select>
+        </div>
+        <div><label class="text-xs font-medium text-slate-600 dark:text-slate-400">Role</label>
+          <select name="roleId" class="mt-1 w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-brand-500">
+            ${S.roles.map(r => `<option value="${r.id}" ${r.id === u.roleId ? 'selected' : ''}>${r.name}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="text-xs font-medium text-slate-600 dark:text-slate-400">Status</label>
+          <select name="status" class="mt-1 w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-brand-500">
+            <option value="active" ${u.status === 'active' ? 'selected' : ''}>Active</option>
+            <option value="suspended" ${u.status === 'suspended' ? 'selected' : ''}>Suspended</option>
+            <option value="inactive" ${u.status === 'inactive' ? 'selected' : ''}>Inactive</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-2 pt-6"><input type="checkbox" id="editMFA" name="mfa" ${u.mfa ? 'checked' : ''} class="accent-brand-500"/><label for="editMFA" class="text-sm">MFA Enabled</label></div>
+      </div>
+    </form>`, actions: [
+                    { id: 'c', label: 'Cancel' },
+                    {
+                        id: 's', label: 'Save Changes', class: 'bg-brand-500 hover:bg-brand-600 text-white', onClick: () => {
+                            const f = $('#editUForm'); if (!f.checkValidity()) { f.reportValidity(); return false; }
+                            const d = Object.fromEntries(new FormData(f));
+                            u.name = d.name; u.email = d.email; u.institution = d.institution; u.roleId = d.roleId; u.status = d.status; u.mfa = !!d.mfa;
+                            u.av = u.name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
+                            addAudit('user.updated', { name: u.name });
+                            save(); render(); toast(u.name + ' updated');
+                        }
+                    }
+                ]
+            });
+        }
+
+        // ---- ROLES SUBTAB ----
+        function renderRolesView(container) {
+            container.innerHTML = `
+  <div class="flex items-end justify-between flex-wrap gap-4 mb-4">
+    <div><h3 class="font-semibold text-lg">Roles</h3><p class="text-xs text-slate-500">Define access levels and responsibilities</p></div>
+    <button id="btnNewRole" class="px-4 py-2 rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-sm font-medium shadow-lg shadow-brand-500/20 transition flex items-center gap-2"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New Role</button>
+  </div>
+  <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
+    ${S.roles.map(r => {
+                const users = S.users.filter(u => u.roleId === r.id).length;
+                const perms = S.permissions.filter(p => p.roles.includes(r.id)).length;
+                return `<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 hover:shadow-lg hover:shadow-brand-500/5 transition">
+        <div class="flex items-start justify-between">
+          <div><div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full ${r.systemWide ? 'bg-brand-500' : 'bg-emerald-500'}"></span><h3 class="font-bold">${r.name}</h3></div>
+          <div class="text-xs text-slate-500 mt-1">${r.description}</div></div>
+          <span class="text-xs px-2 py-0.5 rounded-full ${r.systemWide ? 'bg-brand-100 text-brand-700 dark:bg-brand-950 dark:text-brand-300' : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'}">${r.systemWide ? 'System' : 'Tenant'}</span>
+        </div>
+        <div class="flex items-center gap-4 mt-4 text-sm">
+          <div class="text-center"><div class="font-bold text-lg">${users}</div><div class="text-xs text-slate-500">Users</div></div>
+          <div class="w-px h-8 bg-slate-200 dark:bg-slate-700"></div>
+          <div class="text-center"><div class="font-bold text-lg">${perms}</div><div class="text-xs text-slate-500">Permissions</div></div>
+          <div class="w-px h-8 bg-slate-200 dark:bg-slate-700"></div>
+          <div class="text-center"><div class="font-bold text-lg">${r.level}</div><div class="text-xs text-slate-500">Level</div></div>
+        </div>
+        <div class="flex gap-2 mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+          <button class="role-edit flex-1 px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-medium transition" data-rid="${r.id}">Edit</button>
+          <button class="role-perms flex-1 px-3 py-2 rounded-lg bg-brand-50 dark:bg-brand-950/30 text-brand-700 dark:text-brand-300 hover:opacity-80 text-xs font-medium transition" data-rpid="${r.id}">Permissions</button>
+        </div>
+      </div>`;
+            }).join('')}
+  </div>`;
+
+            container.querySelector('#btnNewRole').onclick = () => openRoleForm();
+            container.querySelectorAll('.role-edit').forEach(b => b.onclick = () => openRoleForm(b.dataset.rid));
+            container.querySelectorAll('.role-perms').forEach(b => b.onclick = () => openRolePerms(b.dataset.rpid));
+        }
+
+        function openRoleForm(id) {
+            const r = id ? S.roles.find(x => x.id === id) : { id: uid('r'), name: '', level: 50, description: '', systemWide: false };
+            modal({
+                title: id ? 'Edit Role' : 'New Role', body: `
+    <form id="roleForm" class="space-y-4">
+      <div><label class="text-xs font-medium text-slate-600 dark:text-slate-400">Role Name</label><input required name="name" value="${r.name}" class="mt-1 w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-brand-500"/></div>
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="text-xs font-medium text-slate-600 dark:text-slate-400">Access Level (1-100)</label><input type="number" min="1" max="100" name="level" value="${r.level}" class="mt-1 w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-brand-500"/></div>
+        <div class="flex items-center gap-2 pt-6"><input type="checkbox" id="rfSys" name="systemWide" ${r.systemWide ? 'checked' : ''} class="accent-brand-500"/><label for="rfSys" class="text-sm">System-wide role</label></div>
+      </div>
+      <div><label class="text-xs font-medium text-slate-600 dark:text-slate-400">Description</label><textarea name="description" rows="2" class="mt-1 w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-brand-500">${r.description}</textarea></div>
+    </form>`, actions: [
+                    { id: 'c', label: 'Cancel' },
+                    {
+                        id: 's', label: id ? 'Save' : 'Create', class: 'bg-brand-500 hover:bg-brand-600 text-white', onClick: () => {
+                            const f = $('#roleForm'); if (!f.checkValidity()) { f.reportValidity(); return false; }
+                            const d = Object.fromEntries(new FormData(f));
+                            const payload = { id: r.id, name: d.name, level: +d.level, description: d.description, systemWide: !!d.systemWide };
+                            if (id) { const idx = S.roles.findIndex(x => x.id === id); S.roles[idx] = payload; } else { S.roles.push(payload); }
+                            addAudit(id ? 'role.updated' : 'role.created', { name: payload.name });
+                            save(); render(); toast(id ? 'Role updated' : 'Role created');
+                        }
+                    }
+                ]
+            });
+        }
+
+        function openRolePerms(id) {
+            const r = S.roles.find(x => x.id === id);
+            const checkboxes = S.permissions.map(p => {
+                const has = p.roles.includes(id);
+                return `<label class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer">
+      <div class="flex items-center gap-3"><input type="checkbox" class="perm-check accent-brand-500" value="${p.id}" ${has ? 'checked' : ''}/><div><div class="text-sm font-medium">${p.label}</div><div class="text-xs text-slate-500 font-mono">${p.key}</div></div></div>
+      <span class="text-xs px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">${p.category}</span></label>`;
+            }).join('');
+
+            modal({
+                title: 'Permissions — ' + r.name, body: `<div class="space-y-2 max-h-80 overflow-y-auto scrollbar-thin">${checkboxes}</div>`, actions: [
+                    { id: 'c', label: 'Cancel' },
+                    {
+                        id: 's', label: 'Save Permissions', class: 'bg-brand-500 hover:bg-brand-600 text-white', onClick: (modalEl) => {
+                            const checked = [...modalEl.querySelectorAll('.perm-check:checked')].map(b => b.value);
+                            S.permissions.forEach(p => {
+                                if (checked.includes(p.id) && !p.roles.includes(id)) p.roles.push(id);
+                                else if (!checked.includes(p.id) && p.roles.includes(id)) p.roles = p.roles.filter(x => x !== id);
+                            });
+                            addAudit('role.permissions', { role: r.name });
+                            save(); render(); toast('Permissions updated for ' + r.name);
+                        }
+                    }
+                ]
+            });
+        }
+
+        // ---- PERMISSIONS SUBTAB ----
+        function renderPermissionsView(container) {
+            const cats = [...new Set(S.permissions.map(p => p.category))];
+            container.innerHTML = `
+  <div class="flex items-end justify-between flex-wrap gap-4 mb-4">
+    <div><h3 class="font-semibold text-lg">Permissions</h3><p class="text-xs text-slate-500">Granular access control organized by category</p></div>
+    <button id="btnNewPerm" class="px-4 py-2 rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-sm font-medium shadow-lg shadow-brand-500/20 transition flex items-center gap-2"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New Permission</button>
+  </div>
+  <div class="space-y-4">
+    ${cats.map(cat => {
+                const perms = S.permissions.filter(p => p.category === cat);
+                return `<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
+        <div class="px-5 py-3 bg-slate-50 dark:bg-slate-800/50 flex items-center justify-between"><div class="font-semibold text-sm">${cat}</div><span class="text-xs text-slate-500">${perms.length} permissions</span></div>
+        <table class="w-full text-sm"><thead class="text-xs uppercase tracking-wider text-slate-500 border-b border-slate-100 dark:border-slate-800">
+          <tr><th class="text-left px-5 py-2 font-medium">Permission</th><th class="text-left px-5 py-2 font-medium">Key</th><th class="text-left px-5 py-2 font-medium">Assigned Roles</th></tr></thead>
+          <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+            ${perms.map(p => `<tr><td class="px-5 py-3 font-medium">${p.label}</td><td class="px-5 py-3"><code class="text-xs px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">${p.key}</code></td><td class="px-5 py-3"><div class="flex flex-wrap gap-1">${p.roles.map(rid => { const r = S.roles.find(x => x.id === rid); return r ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">${r.name}</span>` : ''; }).join('')}</div></td></tr>`).join('')}
+          </tbody>
+        </table>
+      </div>`;
+            }).join('')}
+  </div>`;
+
+            container.querySelector('#btnNewPerm').onclick = () => {
+                const existingCats = [...new Set(S.permissions.map(p => p.category))];
+                modal({
+                    title: 'New Permission', body: `
+      <form id="newPermForm" class="space-y-4">
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="text-xs font-medium text-slate-600 dark:text-slate-400">Category</label>
+            <select name="category" class="mt-1 w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-brand-500">
+              ${existingCats.map(c => `<option>${c}</option>`).join('')}
+              <option value="__new__">+ New Category</option>
+            </select>
+          </div>
+          <div><label class="text-xs font-medium text-slate-600 dark:text-slate-400">Key</label><input required name="key" placeholder="module.action" class="mt-1 w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm font-mono outline-none focus:ring-2 focus:ring-brand-500"/></div>
+        </div>
+        <div><label class="text-xs font-medium text-slate-600 dark:text-slate-400">Label</label><input required name="label" class="mt-1 w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-brand-500"/></div>
+        <div><label class="text-xs font-medium text-slate-600 dark:text-slate-400">Assign to Roles</label>
+          <div class="mt-2 grid grid-cols-2 gap-2 max-h-40 overflow-y-auto scrollbar-thin border border-slate-200 dark:border-slate-700 rounded-lg p-2">
+            ${S.roles.map(r => `<label class="flex items-center gap-2 text-sm"><input type="checkbox" name="roles" value="${r.id}" class="accent-brand-500"/>${r.name}</label>`).join('')}
+          </div>
+        </div>
+      </form>`, actions: [
+                        { id: 'c', label: 'Cancel' },
+                        {
+                            id: 's', label: 'Create', class: 'bg-brand-500 hover:bg-brand-600 text-white', onClick: () => {
+                                const f = $('#newPermForm'); if (!f.checkValidity()) { f.reportValidity(); return false; }
+                                const d = Object.fromEntries(new FormData(f));
+                                const cat = d.category === '__new__' ? 'Custom' : d.category;
+                                const roles = [...f.querySelectorAll('input[name="roles"]:checked')].map(b => b.value);
+                                S.permissions.push({ id: uid('p'), category: cat, key: d.key, label: d.label, roles });
+                                addAudit('permission.created', { key: d.key });
+                                save(); render(); toast('Permission created');
+                            }
+                        }
+                    ]
+                });
+            };
+        }
+
+        // ---- ACCESS POLICIES SUBTAB ----
+        function renderPoliciesView(container) {
+            container.innerHTML = `
+  <div class="flex items-end justify-between flex-wrap gap-4 mb-4">
+    <div><h3 class="font-semibold text-lg">Access Policies</h3><p class="text-xs text-slate-500">Enforce security rules across the platform</p></div>
+    <button id="btnNewPolicy" class="px-4 py-2 rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-sm font-medium shadow-lg shadow-brand-500/20 transition flex items-center gap-2"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New Policy</button>
+  </div>
+  <div class="grid md:grid-cols-2 gap-4">
+    ${S.policies.map(p => `
+      <div class="bg-white dark:bg-slate-900 border ${p.enabled ? 'border-brand-300 dark:border-brand-700' : 'border-slate-200 dark:border-slate-800'} rounded-2xl p-5">
+        <div class="flex items-start justify-between">
+          <div><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full ${p.enabled ? 'bg-emerald-500' : 'bg-slate-400'}"></span><h3 class="font-bold">${p.name}</h3></div>
+          <p class="text-xs text-slate-500 mt-1">${p.description}</p></div>
+          <label class="sw"><input type="checkbox" class="policy-toggle" data-pid="${p.id}" ${p.enabled ? 'checked' : ''}/><span class="sl"></span></label>
+        </div>
+        <div class="mt-4 space-y-2">
+          ${Object.entries(p.rules).map(([k, v]) => `<div class="flex items-center justify-between text-xs"><span class="text-slate-500 capitalize">${k.replace(/([A-Z])/g, ' $1').trim()}</span><span class="font-mono font-medium">${typeof v === 'boolean' ? (v ? 'Yes' : 'No') : Array.isArray(v) ? v.join(', ') : String(v)}</span></div>`).join('')}
+        </div>
+        <div class="mt-4"><button class="policy-edit w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-medium transition" data-pedit="${p.id}">Edit Policy</button></div>
+      </div>
+    `).join('')}
+  </div>`;
+
+            container.querySelectorAll('.policy-toggle').forEach(b => b.addEventListener('change', () => {
+                const p = S.policies.find(x => x.id === b.dataset.pid);
+                if (p) { p.enabled = !p.enabled; addAudit('policy.toggle', { name: p.name, enabled: p.enabled }); save(); renderSubtab(); toast(p.enabled ? p.name + ' enabled' : p.name + ' disabled'); }
+            }));
+            container.querySelectorAll('.policy-edit').forEach(b => b.onclick = () => openPolicyForm(b.dataset.pedit));
+            container.querySelector('#btnNewPolicy').onclick = () => openPolicyForm();
+        }
+
+        function openPolicyForm(id) {
+            const p = id ? S.policies.find(x => x.id === id) : { id: uid('ap'), name: '', description: '', type: 'password', rules: {}, enabled: true };
+            const typeOpts = [['password', 'Password Policy'], ['rate-limit', 'Rate Limiting'], ['session', 'Session Management'], ['network', 'Network Rules'], ['geography', 'Geographic Rules']];
+            modal({
+                title: id ? 'Edit Policy' : 'New Policy', body: `
+    <form id="policyForm" class="space-y-4">
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="text-xs font-medium text-slate-600 dark:text-slate-400">Policy Name</label><input required name="name" value="${p.name}" class="mt-1 w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-brand-500"/></div>
+        <div><label class="text-xs font-medium text-slate-600 dark:text-slate-400">Type</label>
+          <select name="type" class="mt-1 w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-brand-500">
+            ${typeOpts.map(o => `<option value="${o[0]}" ${o[0] === p.type ? 'selected' : ''}>${o[1]}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div><label class="text-xs font-medium text-slate-600 dark:text-slate-400">Description</label><input name="description" value="${p.description}" class="mt-1 w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-brand-500"/></div>
+      <div><label class="text-xs font-medium text-slate-600 dark:text-slate-400">Rules (JSON)</label><textarea name="rules" rows="4" class="mt-1 w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm font-mono outline-none focus:ring-2 focus:ring-brand-500">${JSON.stringify(p.rules, null, 2)}</textarea></div>
+    </form>`, actions: [
+                    { id: 'c', label: 'Cancel' },
+                    {
+                        id: 's', label: 'Save', class: 'bg-brand-500 hover:bg-brand-600 text-white', onClick: () => {
+                            const f = $('#policyForm'); if (!f.checkValidity()) { f.reportValidity(); return false; }
+                            const d = Object.fromEntries(new FormData(f));
+                            let rules; try { rules = JSON.parse(d.rules); } catch (e) { toast('Invalid JSON', 'error'); return false; }
+                            const payload = { id: p.id, name: d.name, description: d.description, type: d.type, rules, enabled: p.enabled };
+                            if (id) { const idx = S.policies.findIndex(x => x.id === id); S.policies[idx] = payload; } else { S.policies.push(payload); }
+                            addAudit(id ? 'policy.updated' : 'policy.created', { name: payload.name });
+                            save(); render(); toast(id ? 'Policy updated' : 'Policy created');
+                        }
+                    }
+                ]
+            });
+        }
+
+        // ---- MFA SUBTAB ----
+        function renderMFAView(container) {
+            const enrolled = S.users.filter(u => u.mfa).length;
+            const notEnrolled = S.users.length - enrolled;
+            const pct = S.users.length ? Math.round(enrolled / S.users.length * 100) : 0;
+
+            container.innerHTML = `
+  <div class="space-y-4">
+    <div class="grid grid-cols-3 gap-4">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5">
+        <div class="text-xs uppercase tracking-wider text-slate-500">Enrolled</div>
+        <div class="text-3xl font-bold mt-1 text-emerald-600">${enrolled}</div>
+        <div class="text-xs text-slate-500 mt-1">${pct}% of all users</div>
+      </div>
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5">
+        <div class="text-xs uppercase tracking-wider text-slate-500">Not Enrolled</div>
+        <div class="text-3xl font-bold mt-1 text-rose-600">${notEnrolled}</div>
+        <div class="text-xs text-slate-500 mt-1">${100 - pct}% of all users</div>
+      </div>
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5">
+        <div class="text-xs uppercase tracking-wider text-slate-500">Target</div>
+        <div class="text-3xl font-bold mt-1 text-brand-600">100%</div>
+        <div class="text-xs text-slate-500 mt-1">${pct >= 100 ? '✓ Achieved' : '— ' + (100 - pct) + '% remaining'}</div>
+      </div>
+    </div>
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5">
+      <div class="flex items-center justify-between mb-2"><span class="text-sm font-medium">MFA Adoption Progress</span><span class="text-sm font-bold">${pct}%</span></div>
+      <div class="h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all" style="width:${pct}%"></div></div>
+    </div>
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
+      <div class="px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <span class="font-semibold text-sm">User Enrollment Status</span>
+        <button id="btnEnrollAll" class="px-3 py-1.5 rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-xs font-medium transition">Enroll All</button>
+      </div>
+      <table class="w-full text-sm">
+        <thead class="bg-slate-50 dark:bg-slate-800/50 text-xs uppercase tracking-wider text-slate-500">
+          <tr><th class="text-left px-5 py-3 font-medium">User</th><th class="text-left px-5 py-3 font-medium">Institution</th><th class="text-left px-5 py-3 font-medium">MFA Status</th><th class="text-left px-5 py-3 font-medium">Method</th><th class="text-left px-5 py-3 font-medium">Action</th></tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+          ${S.users.map(u => `<tr>
+            <td class="px-5 py-3"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-lg bg-gradient-to-br ${getAvatarColor(u.id)} flex items-center justify-center text-white text-[10px] font-bold">${u.av}</div><div class="font-medium text-sm">${u.name}</div></div></td>
+            <td class="px-5 py-3 text-sm text-slate-600 dark:text-slate-400">${u.institution}</td>
+            <td class="px-5 py-3"><span class="text-xs px-2 py-1 rounded-full font-medium ${u.mfa ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300' : 'bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300'}">${u.mfa ? 'Enrolled' : 'Not Enrolled'}</span></td>
+            <td class="px-5 py-3 text-xs text-slate-500">${u.mfa ? 'Authenticator App' : '—'}</td>
+            <td class="px-5 py-3"><button class="mfa-toggle px-2 py-1 rounded text-xs font-medium ${u.mfa ? 'bg-slate-100 dark:bg-slate-800' : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'} hover:opacity-80 transition" data-mfid="${u.id}">${u.mfa ? 'Disable' : 'Enroll'}</button></td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+
+            container.querySelectorAll('.mfa-toggle').forEach(b => b.addEventListener('click', () => {
+                const u = S.users.find(x => x.id === b.dataset.mfid);
+                if (u) { u.mfa = !u.mfa; u.timeline.unshift({ type: 'mfa', text: u.mfa ? 'MFA Enrolled' : 'MFA Disabled', detail: 'Via admin action', time: 'Just now' }); addAudit('mfa.toggle', { name: u.name, enrolled: u.mfa }); save(); render(); toast(u.mfa ? 'MFA enabled for ' + u.name : 'MFA disabled for ' + u.name); }
+            }));
+            container.querySelector('#btnEnrollAll').onclick = () => {
+                S.users.forEach(u => { if (!u.mfa) { u.mfa = true; u.timeline.unshift({ type: 'mfa', text: 'MFA Enrolled', detail: 'Bulk enrollment', time: 'Just now' }); } });
+                addAudit('mfa.bulkEnroll'); save(); render(); toast('All users enrolled in MFA');
+            };
+        }
+
+        // ---- SESSIONS SUBTAB ----
+        function renderSessionsView(container) {
+            const allSessions = [];
+            S.users.forEach(u => { u.sessions.forEach(s => { allSessions.push({ sessionId: s.id, userId: u.id, userAv: u.av, userName: u.name, device: s.device, ip: s.ip, location: s.location, started: s.started, current: s.current }); }); });
+            const current = allSessions.filter(s => s.current).length;
+            const uniqueUsers = new Set(allSessions.map(s => s.userId)).size;
+            const uniqueLocs = new Set(allSessions.map(s => s.location)).size;
+
+            container.innerHTML = `
+  <div class="space-y-4">
+    <div class="grid grid-cols-4 gap-4">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 text-center"><div class="text-3xl font-bold text-brand-600">${allSessions.length}</div><div class="text-xs text-slate-500 mt-1">Total Sessions</div></div>
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 text-center"><div class="text-3xl font-bold text-emerald-600">${current}</div><div class="text-xs text-slate-500 mt-1">Current Sessions</div></div>
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 text-center"><div class="text-3xl font-bold text-purple-600">${uniqueUsers}</div><div class="text-xs text-slate-500 mt-1">Active Users</div></div>
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 text-center"><div class="text-3xl font-bold text-amber-600">${uniqueLocs}</div><div class="text-xs text-slate-500 mt-1">Locations</div></div>
+    </div>
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
+      <div class="px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <span class="font-semibold text-sm">All Active Sessions</span>
+        <button id="btnRevokeAll" class="px-4 py-1.5 rounded-lg bg-rose-500 hover:bg-rose-600 text-white text-xs font-medium transition">Revoke All</button>
+      </div>
+      <table class="w-full text-sm">
+        <thead class="bg-slate-50 dark:bg-slate-800/50 text-xs uppercase tracking-wider text-slate-500">
+          <tr><th class="text-left px-5 py-3 font-medium">User</th><th class="text-left px-5 py-3 font-medium">Device</th><th class="text-left px-5 py-3 font-medium">IP</th><th class="text-left px-5 py-3 font-medium">Location</th><th class="text-left px-5 py-3 font-medium">Started</th><th class="text-left px-5 py-3 font-medium">Status</th><th class="text-left px-5 py-3 font-medium">Action</th></tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+          ${allSessions.map(s => `<tr>
+            <td class="px-5 py-3"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-lg bg-gradient-to-br ${getAvatarColor(s.userId)} flex items-center justify-center text-white text-[10px] font-bold">${s.userAv}</div><div class="font-medium text-sm">${s.userName}</div></div></td>
+            <td class="px-5 py-3 text-sm">${s.device}</td>
+            <td class="px-5 py-3 text-xs font-mono">${s.ip}</td>
+            <td class="px-5 py-3 text-xs">${s.location}</td>
+            <td class="px-5 py-3 text-xs text-slate-500">${ago(s.started)}</td>
+            <td class="px-5 py-3"><span class="text-xs px-2 py-0.5 rounded-full font-medium ${s.current ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300' : 'bg-slate-100 text-slate-500'}">${s.current ? 'Active' : 'Expired'}</span></td>
+            <td class="px-5 py-3"><button class="sess-revoke px-2 py-1 rounded text-xs font-medium bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300 hover:opacity-80 transition" data-sid="${s.sessionId}" data-uid="${s.userId}">Revoke</button></td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+
+            container.querySelectorAll('.sess-revoke').forEach(b => b.addEventListener('click', () => {
+                const u = S.users.find(x => x.id === b.dataset.uid);
+                if (u) { u.sessions = u.sessions.filter(s => s.id !== b.dataset.sid); addAudit('session.revoke', { user: u.name }); save(); renderSubtab(); toast('Session revoked'); }
+            }));
+            container.querySelector('#btnRevokeAll').onclick = () => {
+                S.users.forEach(u => { u.sessions = []; });
+                addAudit('session.revokeAll'); save(); render(); toast('All sessions revoked');
+            };
+        }
+
+        // ===================== SECURITY NAV =====================
+        function renderSecurity() {
+            $('#content').innerHTML = `
+  <div class="p-6 lg:p-8 space-y-6 max-w-[1600px] mx-auto">
+    <div><h1 class="text-2xl font-bold">Security</h1><p class="text-sm text-slate-500 mt-1">Audit logs, compliance and security events</p></div>
+
+    <div class="grid grid-cols-4 gap-4">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 text-center"><div class="text-3xl font-bold text-brand-600">${S.auditLog.length}</div><div class="text-xs text-slate-500 mt-1">Total Events</div></div>
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 text-center"><div class="text-3xl font-bold text-emerald-600">${S.users.filter(u => u.mfa).length}</div><div class="text-xs text-slate-500 mt-1">MFA Enrolled</div></div>
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 text-center"><div class="text-3xl font-bold text-rose-600">${S.users.filter(u => u.riskScore >= 70).length}</div><div class="text-xs text-slate-500 mt-1">High Risk</div></div>
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 text-center"><div class="text-3xl font-bold text-purple-600">${S.policies.filter(p => p.enabled).length}/${S.policies.length}</div><div class="text-xs text-slate-500 mt-1">Policies Active</div></div>
+    </div>
+
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800"><h3 class="font-semibold">Audit Log</h3><p class="text-xs text-slate-500 mt-0.5">Immutable event trail across all tenants</p></div>
+      <table class="w-full text-sm">
+        <thead class="bg-slate-50 dark:bg-slate-800/50 text-xs uppercase tracking-wider text-slate-500">
+          <tr><th class="text-left px-6 py-3 font-medium">Time</th><th class="text-left px-6 py-3 font-medium">Event</th><th class="text-left px-6 py-3 font-medium">Actor</th><th class="text-left px-6 py-3 font-medium">Details</th></tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+          ${S.auditLog.slice(0, 50).map(a => `<tr><td class="px-6 py-3 text-xs font-mono text-slate-500">${ago(a.at)}</td><td class="px-6 py-3"><span class="text-xs px-2 py-1 rounded bg-brand-50 text-brand-700 dark:bg-brand-950/60 dark:text-brand-300 font-mono">${a.action}</span></td><td class="px-6 py-3 text-xs">${a.by}</td><td class="px-6 py-3 text-xs text-slate-500">${a.meta}</td></tr>`).join('')}
+          ${S.auditLog.length === 0 ? '<tr><td class="px-6 py-10 text-center text-slate-500 text-sm" colspan="4">No events recorded yet.</td></tr>' : ''}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6">
+      <h3 class="font-semibold mb-3">Compliance Standards</h3>
+      <div class="flex flex-wrap gap-2">
+        ${['ISO 27001', 'GDPR', 'SOC 2', 'NCA-ECC', 'PDPL', 'HIPAA-Ready'].map(s => `<span class="text-xs px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900 font-medium">✓ ${s}</span>`).join('')}
+      </div>
+    </div>
+  </div>`;
+        }
+
+        // ===================== GLOBAL BINDINGS =====================
+        $('#bTheme').onclick = () => { S.theme = S.theme === 'dark' ? 'light' : 'dark'; applyTheme(); save(); };
+        $('#gSearch').addEventListener('input', () => {
+            if (S.nav === 'patrons' && S.subTab === 'users') renderSubtab();
+        });
+
+        function applyTheme() {
+            const dark = S.theme === 'dark';
+            document.documentElement.classList.toggle('dark', dark);
+            $('#iSun').classList.toggle('hidden', !dark);
+            $('#iMoon').classList.toggle('hidden', dark);
+        }
+
+        // Nav clicks
+        document.querySelectorAll('.nav-item').forEach(a => a.addEventListener('click', (e) => {
+            e.preventDefault();
+            setNav(a.dataset.nav);
+        }));
+
+        setInterval(() => { const c = $('#clk'); if (c) c.textContent = new Date().toLocaleTimeString(); }, 1000);
+
+        // ===================== INIT =====================
+        applyTheme();
+        render();
+    </script>
+</body>
+
+</html>
+```

@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lumina · System Administrator Portal</title>
+  <link rel="icon" type="image/x-icon" href="img/logo darkmode.png">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'Cairo', 'system-ui'],
+        },
+        colors: {
+          brand: {
+            50:'#eef2ff',100:'#e0e7ff',200:'#c7d2fe',300:'#a5b4fc',
+            400:'#818cf8',500:'#6366f1',600:'#4f46e5',700:'#4338ca',
+            800:'#3730a3',900:'#312e81'
+          }
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html { font-family: 'Inter', 'Cairo', system-ui, sans-serif; }
+  [dir="rtl"] { font-family: 'Cairo', 'Inter', system-ui, sans-serif; }
+  .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(99,102,241,0.4); border-radius: 6px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+  .fade-in { animation: fadeIn .25s ease-out; }
+  @keyframes fadeIn { from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+  .pulse-dot { animation: pulseDot 1.6s infinite; }
+  @keyframes pulseDot { 0%,100%{opacity:1;} 50%{opacity:.4;} }
+  .gradient-bg { background: radial-gradient(1200px 500px at 10% -10%, rgba(99,102,241,0.15), transparent 60%), radial-gradient(1000px 400px at 100% 0%, rgba(168,85,247,0.10), transparent 60%); }
+  .card-grid { background-image: linear-gradient(rgba(99,102,241,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(99,102,241,0.06) 1px, transparent 1px); background-size: 24px 24px; }
+  .dark .card-grid { background-image: linear-gradient(rgba(99,102,241,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(99,102,241,0.08) 1px, transparent 1px); }
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+  .switch { position:relative; display:inline-block; width:36px; height:20px; }
+  .switch input { opacity:0; width:0; height:0; }
+  .slider { position:absolute; cursor:pointer; inset:0; background:#cbd5e1; transition:.25s; border-radius:999px; }
+  .slider:before { position:absolute; content:""; height:14px; width:14px; left:3px; top:3px; background:white; transition:.25s; border-radius:50%; }
+  input:checked + .slider { background:#6366f1; }
+  input:checked + .slider:before { transform: translateX(16px); }
+  [dir="rtl"] input:checked + .slider:before { transform: translateX(-16px); }
+  .dark .slider { background:#475569; }
+</style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors">
+
+<!-- APP SHELL -->
+<div class="flex h-screen overflow-hidden">
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar" class="w-64 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col">
+    <div class="h-16 px-5 flex items-center gap-3 border-b border-slate-200 dark:border-slate-800">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500  flex items-center justify-center shadow-lg shadow-brand-500/30">
+        <img src="img/logo darkmode.png" xmlns="http://www.w3.org/2000/svg" class="w-7 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+      </div>
+      <div>
+        <div class="font-bold text-base leading-tight">Lumina</div>
+        <div class="text-[10px] uppercase tracking-wider text-slate-500">Admin Portal</div>
+      </div>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto scrollbar-thin p-3 space-y-1">
+      <div class="text-[10px] uppercase tracking-widest text-slate-400 px-3 pt-2 pb-1" data-i18n="nav.overview">Overview</div>
+      <a data-route="dashboard" class="nav-link group flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>
+        <span data-i18n="nav.dashboard">Dashboard</span>
+      </a>
+
+      <div class="text-[10px] uppercase tracking-widest text-slate-400 px-3 pt-4 pb-1" data-i18n="nav.tenantMgmt">Tenant Management</div>
+      <a data-route="institutions" class="nav-link group flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h2M9 13h2M9 17h2M13 9h2M13 13h2M13 17h2"/></svg>
+        <span data-i18n="nav.institutions">Institutions</span>
+      </a>
+      <a data-route="plans" class="nav-link group flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+        <span data-i18n="nav.plans">Plans & Limits</span>
+      </a>
+      <a data-route="subscriptions" class="nav-link group flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+        <span data-i18n="nav.subscriptions">Subscriptions</span>
+      </a>
+
+      <div class="text-[10px] uppercase tracking-widest text-slate-400 px-3 pt-4 pb-1" data-i18n="nav.security">Security & Config</div>
+      <a data-route="isolation" class="nav-link group flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z"/></svg>
+        <span data-i18n="nav.isolation">Tenant Isolation</span>
+      </a>
+      <a data-route="branding" class="nav-link group flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><circle cx="6" cy="6" r="2"/></svg>
+        <span data-i18n="nav.branding">Branding</span>
+      </a>
+      <a data-route="audit" class="nav-link group flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        <span data-i18n="nav.audit">Audit Log</span>
+      </a>
+    </nav>
+
+    <div class="p-3 border-t border-slate-200 dark:border-slate-800">
+      <div class="flex items-center gap-3 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-brand-500 to-pink-500 flex items-center justify-center text-white font-semibold text-sm">SA</div>
+        <div class="flex-1 min-w-0">
+          <div class="text-sm font-semibold truncate">Yousef Ibrahim</div>
+          <div class="text-xs text-slate-500 truncate">Super Admin</div>
+        </div>
+        <button class="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg></button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="flex-1 flex flex-col overflow-hidden">
+    <!-- TOPBAR -->
+    <header class="h-16 shrink-0 bg-white/70 dark:bg-slate-900/70 backdrop-blur border-b border-slate-200 dark:border-slate-800 flex items-center px-6 gap-4">
+      <div class="flex-1 max-w-md relative">
+        <svg class="absolute top-1/2 -translate-y-1/2 left-3 w-4 h-4 text-slate-400 rtl:left-auto rtl:right-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="globalSearch" placeholder="Search tenants, institutions, plans…" class="w-full pl-10 pr-4 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-brand-500 focus:bg-white dark:focus:bg-slate-900 text-sm outline-none transition rtl:pl-4 rtl:pr-10"/>
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="hidden md:flex items-center gap-2 text-xs text-slate-500 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 pulse-dot"></span>
+          <span data-i18n="topbar.live">System Live</span>
+          <span>·</span>
+          <span id="clock">--:--:--</span>
+        </div>
+        <button id="btnLang" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">EN / ع</button>
+        <button id="btnTheme" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          <svg id="iconSun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg id="iconMoon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+        <button class="relative p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
+          <span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-pink-500"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <div id="content" class="flex-1 overflow-y-auto scrollbar-thin gradient-bg"></div>
+  </main>
+</div>
+
+<!-- MODAL CONTAINER -->
+<div id="modalRoot"></div>
+<!-- TOAST ROOT -->
+<div id="toastRoot" class="fixed bottom-6 right-6 rtl:right-auto rtl:left-6 z-[100] space-y-2"></div>
+
+<script>
+/* =====================================================================
+   LUMINA · SYSTEM ADMINISTRATOR PORTAL
+   Vanilla JS · localStorage persistence · EN/AR · Dark/Light
+   ===================================================================== */
+
+/* ---------- i18n ---------- */
+const I18N = {
+  en: {
+    'nav.overview':'Overview','nav.dashboard':'Dashboard','nav.tenantMgmt':'Tenant Management',
+    'nav.institutions':'Institutions','nav.plans':'Plans & Limits','nav.subscriptions':'Subscriptions',
+    'nav.security':'Security & Config','nav.isolation':'Tenant Isolation','nav.branding':'Branding','nav.audit':'Audit Log',
+    'topbar.live':'System Live',
+    'common.save':'Save','common.cancel':'Cancel','common.delete':'Delete','common.edit':'Edit',
+    'common.add':'Add','common.close':'Close','common.search':'Search','common.confirm':'Confirm',
+    'common.status':'Status','common.actions':'Actions','common.name':'Name','common.type':'Type'
+  },
+  ar: {
+    'nav.overview':'نظرة عامة','nav.dashboard':'لوحة التحكم','nav.tenantMgmt':'إدارة المستأجرين',
+    'nav.institutions':'المؤسسات','nav.plans':'الخطط والحدود','nav.subscriptions':'الاشتراكات',
+    'nav.security':'الأمان والإعدادات','nav.isolation':'عزل المستأجر','nav.branding':'الهوية البصرية','nav.audit':'سجل التدقيق',
+    'topbar.live':'النظام يعمل',
+    'common.save':'حفظ','common.cancel':'إلغاء','common.delete':'حذف','common.edit':'تعديل',
+    'common.add':'إضافة','common.close':'إغلاق','common.search':'بحث','common.confirm':'تأكيد',
+    'common.status':'الحالة','common.actions':'إجراءات','common.name':'الاسم','common.type':'النوع'
+  }
+};
+
+/* ---------- State ---------- */
+const STORAGE_KEY = 'lumina_admin_v1';
+const seed = () => ({
+  lang: 'en',
+  theme: 'dark',
+  route: 'dashboard',
+  plans: [
+    { id:'starter', name:'Starter', price:49, cycle:'monthly', limits:{users:5, storageGB:25, records:10000, aiCredits:500, branches:1}, features:['Basic Cataloging','OPAC','Email Support'], color:'#6366f1' },
+    { id:'pro', name:'Professional', price:149, cycle:'monthly', limits:{users:25, storageGB:250, records:100000, aiCredits:5000, branches:5}, features:['Advanced Cataloging','Digital Assets','AI Metadata','Priority Support','API Access'], color:'#a855f7', featured:true },
+    { id:'enterprise', name:'Enterprise', price:499, cycle:'monthly', limits:{users:9999, storageGB:5000, records:9999999, aiCredits:99999, branches:99}, features:['Everything in Pro','SSO / SAML','Custom Domain','Dedicated AI Model','SLA 99.99%','24/7 Support'], color:'#ec4899' },
+  ],
+  institutions: [
+    { id:'inst_1', code:'QNL', name:'Qatar National Library', nameAr:'مكتبة قطر الوطنية', type:'library', country:'QA', planId:'enterprise', tenantKey:'tn_qnl_8f3a', status:'active', createdAt:'2024-03-14', contact:{email:'admin@qnl.qa', phone:'+974 4419 5000'}, usage:{users:142, storageGB:1842, records:412300, aiCredits:12400}, branding:{primary:'#7c2d12', accent:'#f59e0b', logoText:'QNL', domain:'catalog.qnl.qa'} },
+    { id:'inst_2', code:'BIBALEX', name:'Bibliotheca Alexandrina', nameAr:'مكتبة الإسكندرية', type:'library', country:'EG', planId:'pro', tenantKey:'tn_ba_9c21', status:'active', createdAt:'2024-06-02', contact:{email:'it@bibalex.org', phone:'+20 3 483 9999'}, usage:{users:38, storageGB:118, records:76540, aiCredits:2100}, branding:{primary:'#0c4a6e', accent:'#38bdf8', logoText:'BA', domain:'discover.bibalex.org'} },
+    { id:'inst_3', code:'SHARJAH_ARCH', name:'Sharjah Archives', nameAr:'أرشيف الشارقة', type:'archive', country:'AE', planId:'pro', tenantKey:'tn_sa_4e12', status:'active', createdAt:'2025-01-20', contact:{email:'archives@shj.ae', phone:'+971 6 556 1000'}, usage:{users:12, storageGB:84, records:23100, aiCredits:900}, branding:{primary:'#14532d', accent:'#22c55e', logoText:'SJA', domain:'archives.shj.gov.ae'} },
+    { id:'inst_4', code:'LOUVRE_ABU', name:'Louvre Abu Dhabi Collections', nameAr:'متحف اللوفر أبوظبي', type:'museum', country:'AE', planId:'enterprise', tenantKey:'tn_lad_7b55', status:'active', createdAt:'2025-09-11', contact:{email:'collections@louvreabudhabi.ae', phone:'+971 2 657 5500'}, usage:{users:56, storageGB:720, records:48200, aiCredits:8700}, branding:{primary:'#1e293b', accent:'#eab308', logoText:'LAD', domain:'collections.louvreabudhabi.ae'} },
+    { id:'inst_5', code:'KAUST_INFO', name:'KAUST Information Center', nameAr:'مركز المعلومات – كاوست', type:'info-center', country:'SA', planId:'starter', tenantKey:'tn_kau_a1c8', status:'trial', createdAt:'2026-04-02', contact:{email:'library@kaust.edu.sa', phone:'+966 12 808 0000'}, usage:{users:3, storageGB:4, records:1200, aiCredits:45}, branding:{primary:'#064e3b', accent:'#10b981', logoText:'KIC', domain:''} },
+    { id:'inst_6', code:'AMMAN_HERITAGE', name:'Amman Heritage Archive', nameAr:'أرشيف عمّان التراثي', type:'archive', country:'JO', planId:'starter', tenantKey:'tn_aha_d210', status:'suspended', createdAt:'2025-11-30', contact:{email:'contact@ammanheritage.jo', phone:'+962 6 560 0000'}, usage:{users:0, storageGB:9, records:3100, aiCredits:0}, branding:{primary:'#7f1d1d', accent:'#f43f5e', logoText:'AHA', domain:''} },
+  ],
+  isolationDefaults: {
+    dataResidency:'GCC', encryptionAtRest:true, encryptionInTransit:true, rowLevelSecurity:true,
+    schemaIsolation:'shared-schema-with-rls', backupFrequency:'daily', ipAllowlist:[], ssoEnforced:false, mfaRequired:true
+  },
+  audit: []
+});
+
+let state = loadState();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return seed();
+    const parsed = JSON.parse(raw);
+    // merge with seed for forward compat
+    return { ...seed(), ...parsed, plans: parsed.plans || seed().plans };
+  } catch(e) { return seed(); }
+}
+function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+function logAudit(action, meta={}) {
+  state.audit.unshift({ id:'ev_'+Date.now(), action, meta, at:new Date().toISOString(), by:'Sarah Admin' });
+  if (state.audit.length > 200) state.audit.length = 200;
+  saveState();
+}
+
+/* ---------- Utils ---------- */
+const $ = (sel,root=document)=>root.querySelector(sel);
+const $$ = (sel,root=document)=>Array.from(root.querySelectorAll(sel));
+const fmtDate = iso => new Date(iso).toLocaleDateString(state.lang==='ar'?'ar-EG':'en-US',{year:'numeric',month:'short',day:'numeric'});
+const fmtNum = n => Number(n).toLocaleString(state.lang==='ar'?'ar-EG':'en-US');
+const fmtMoney = n => (state.lang==='ar'?'$':'$') + Number(n).toLocaleString();
+const pct = (used,total)=> total<=0?0: Math.min(100, Math.round((used/total)*100));
+const uid = (p='id')=> p+'_'+Math.random().toString(36).slice(2,8);
+const typeLabels = { library:'Library', archive:'Archive', museum:'Museum', 'info-center':'Information Center' };
+const typeLabelsAr = { library:'مكتبة', archive:'أرشيف', museum:'متحف', 'info-center':'مركز معلومات' };
+const typeColor = { library:'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300', archive:'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300', museum:'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300', 'info-center':'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' };
+const statusColor = { active:'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300', trial:'bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300', suspended:'bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300', expired:'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300' };
+
+function toast(msg, kind='success') {
+  const colors = { success:'bg-emerald-500', error:'bg-rose-500', info:'bg-brand-500' };
+  const el = document.createElement('div');
+  el.className = `fade-in px-4 py-3 rounded-lg ${colors[kind]} text-white text-sm shadow-lg flex items-center gap-2 min-w-[220px]`;
+  el.innerHTML = `<span>${msg}</span>`;
+  $('#toastRoot').appendChild(el);
+  setTimeout(()=>{ el.style.opacity='0'; el.style.transform='translateX(20px)'; el.style.transition='.3s'; },2500);
+  setTimeout(()=>el.remove(),2900);
+}
+
+/* ---------- Modal ---------- */
+function modal({ title, body, actions=[] }) {
+  const root = $('#modalRoot');
+  root.innerHTML = `
+    <div class="fixed inset-0 z-50 flex items-center justify-center p-4 fade-in">
+      <div class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm" data-close></div>
+      <div class="relative bg-white dark:bg-slate-900 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden border border-slate-200 dark:border-slate-800 flex flex-col">
+        <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+          <h3 class="font-semibold text-lg">${title}</h3>
+          <button class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800" data-close><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+        </div>
+        <div class="px-6 py-5 overflow-y-auto scrollbar-thin">${body}</div>
+        ${actions.length? `<div class="px-6 py-4 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2">${actions.map(a=>`<button class="px-4 py-2 rounded-lg text-sm font-medium ${a.class||'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700'}" data-action="${a.id}">${a.label}</button>`).join('')}</div>`:''}
+      </div>
+    </div>`;
+  const close = ()=>root.innerHTML='';
+  $$('[data-close]',root).forEach(b=>b.addEventListener('click',close));
+  actions.forEach(a=>{
+    const btn = root.querySelector(`[data-action="${a.id}"]`);
+    if (btn) btn.addEventListener('click', async ()=>{
+      if (a.onClick) { const r = await a.onClick(); if (r!==false) close(); }
+      else close();
+    });
+  });
+  return close;
+}
+
+/* ---------- Navigation ---------- */
+function setRoute(route) {
+  state.route = route; saveState();
+  $$('.nav-link').forEach(a=>{
+    const active = a.dataset.route===route;
+    a.classList.toggle('bg-brand-500/10', active);
+    a.classList.toggle('text-brand-600', active);
+    a.classList.toggle('dark:text-brand-400', active);
+  });
+  render();
+}
+
+/* ---------- Render Router ---------- */
+function render() {
+  const c = $('#content');
+  c.classList.remove('fade-in'); void c.offsetWidth; c.classList.add('fade-in');
+  switch(state.route){
+    case 'dashboard': c.innerHTML = viewDashboard(); bindDashboard(); break;
+    case 'institutions': c.innerHTML = viewInstitutions(); bindInstitutions(); break;
+    case 'plans': c.innerHTML = viewPlans(); bindPlans(); break;
+    case 'subscriptions': c.innerHTML = viewSubscriptions(); bindSubscriptions(); break;
+    case 'isolation': c.innerHTML = viewIsolation(); bindIsolation(); break;
+    case 'branding': c.innerHTML = viewBranding(); bindBranding(); break;
+    case 'audit': c.innerHTML = viewAudit(); break;
+  }
+  applyLang();
+}
+
+/* =====================================================================
+   VIEWS
+   ===================================================================== */
+
+/* ----- DASHBOARD ----- */
+function viewDashboard() {
+  const totalInst = state.institutions.length;
+  const active = state.institutions.filter(i=>i.status==='active').length;
+  const mrr = state.institutions.reduce((s,i)=>{
+    const p = state.plans.find(x=>x.id===i.planId);
+    return s + (i.status==='active' || i.status==='trial' ? (p?.price||0) : 0);
+  },0);
+  const totalRecords = state.institutions.reduce((s,i)=>s+i.usage.records,0);
+  const totalStorage = state.institutions.reduce((s,i)=>s+i.usage.storageGB,0);
+
+  return `
+  <div class="p-6 lg:p-8 space-y-6 max-w-[1600px] mx-auto">
+    <div class="flex items-end justify-between flex-wrap gap-4">
+      <div>
+        <h1 class="text-2xl font-bold">System Administrator Dashboard</h1>
+        <p class="text-sm text-slate-500 mt-1">Real-time overview of the Lumina multi-tenant platform</p>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="setRoute('institutions')" class="px-4 py-2 rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-sm font-medium shadow-lg shadow-brand-500/20 transition flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          New Institution
+        </button>
+      </div>
+    </div>
+
+    <!-- KPI CARDS -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      ${kpiCard('Total Institutions', fmtNum(totalInst), '+2 this month', 'from-emerald-500 to-teal-500', 'M5 13l4 4L19 7')}
+      ${kpiCard('Active Tenants', fmtNum(active), `${Math.round(active/totalInst*100)}% of total`, 'from-brand-500 to-indigo-500', 'M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z')}
+      ${kpiCard('Monthly Revenue', fmtMoney(mrr), '+12% MoM', 'from-purple-500 to-pink-500', 'M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6')}
+      ${kpiCard('Managed Records', fmtNum(totalRecords), `${fmtNum(totalStorage)} GB stored`, 'from-amber-500 to-orange-500', 'M4 19.5A2.5 2.5 0 016.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z')}
+    </div>
+
+    <!-- PLAN DISTRIBUTION + RECENT -->
+    <div class="grid lg:grid-cols-3 gap-4">
+      <div class="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6">
+        <div class="flex items-center justify-between mb-5">
+          <div>
+            <h3 class="font-semibold">Tenant Distribution by Plan</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Live snapshot across all institutions</p>
+          </div>
+          <button onclick="setRoute('plans')" class="text-xs text-brand-600 dark:text-brand-400 font-medium hover:underline">Manage Plans →</button>
+        </div>
+        <div class="space-y-4">
+          ${state.plans.map(p=>{
+            const count = state.institutions.filter(i=>i.planId===p.id).length;
+            const width = totalInst? (count/totalInst*100):0;
+            return `
+            <div>
+              <div class="flex items-center justify-between text-sm mb-1.5">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full" style="background:${p.color}"></span>
+                  <span class="font-medium">${p.name}</span>
+                  ${p.featured?'<span class="text-[10px] bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300 px-1.5 py-0.5 rounded">POPULAR</span>':''}
+                </div>
+                <div class="text-slate-500 text-xs">${fmtNum(count)} tenants · ${fmtMoney(p.price)}/mo</div>
+              </div>
+              <div class="h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full rounded-full transition-all" style="width:${width}%; background:${p.color}"></div>
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6">
+        <h3 class="font-semibold mb-1">Tenant Status</h3>
+        <p class="text-xs text-slate-500 mb-5">Health overview</p>
+        <div class="space-y-3">
+          ${['active','trial','suspended'].map(s=>{
+            const c = state.institutions.filter(i=>i.status===s).length;
+            const labels = {active:'Active', trial:'Trial', suspended:'Suspended'};
+            return `
+            <div class="flex items-center justify-between p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50">
+              <div class="flex items-center gap-3">
+                <span class="w-2 h-2 rounded-full ${s==='active'?'bg-emerald-500':s==='trial'?'bg-sky-500':'bg-rose-500'}"></span>
+                <span class="text-sm font-medium">${labels[s]}</span>
+              </div>
+              <span class="text-xl font-bold">${c}</span>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+    </div>
+
+    <!-- INSTITUTIONS TABLE PREVIEW -->
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
+      <div class="flex items-center justify-between p-6 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <h3 class="font-semibold">Recent Institutions</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Last 5 onboarded tenants</p>
+        </div>
+        <button onclick="setRoute('institutions')" class="text-xs text-brand-600 dark:text-brand-400 font-medium hover:underline">View All →</button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="bg-slate-50 dark:bg-slate-800/50 text-xs uppercase tracking-wider text-slate-500">
+            <tr>
+              <th class="text-left px-6 py-3 font-medium">Institution</th>
+              <th class="text-left px-6 py-3 font-medium">Type</th>
+              <th class="text-left px-6 py-3 font-medium">Plan</th>
+              <th class="text-left px-6 py-3 font-medium">Status</th>
+              <th class="text-left px-6 py-3 font-medium">Usage</th>
+              <th class="text-left px-6 py-3 font-medium">Onboarded</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+            ${[...state.institutions].sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).slice(0,5).map(i=>{
+              const plan = state.plans.find(p=>p.id===i.planId);
+              const uPct = pct(i.usage.records, plan?.limits.records||1);
+              return `
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                <td class="px-6 py-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg flex items-center justify-center text-white text-xs font-bold" style="background:${i.branding.primary}">${i.branding.logoText}</div>
+                    <div>
+                      <div class="font-medium">${state.lang==='ar'?i.nameAr:i.name}</div>
+                      <div class="text-xs text-slate-500 font-mono">${i.code}</div>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-6 py-4"><span class="text-xs px-2 py-1 rounded-full font-medium ${typeColor[i.type]}">${state.lang==='ar'?typeLabelsAr[i.type]:typeLabels[i.type]}</span></td>
+                <td class="px-6 py-4"><span class="text-xs font-medium" style="color:${plan?.color}">${plan?.name}</span></td>
+                <td class="px-6 py-4"><span class="text-xs px-2 py-1 rounded-full font-medium ${statusColor[i.status]}">${i.status}</span></td>
+                <td class="px-6 py-4 w-48">
+                  <div class="flex items-center gap-2 text-xs">
+                    <div class="flex-1 h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-brand-500" style="width:${uPct}%"></div></div>
+                    <span class="text-slate-500">${uPct}%</span>
+                  </div>
+                </td>
+                <td class="px-6 py-4 text-xs text-slate-500">${fmtDate(i.createdAt)}</td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>`;
+}
+function kpiCard(label,value,delta,grad,path){
+  return `
+  <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 relative overflow-hidden">
+    <div class="absolute -top-4 -right-4 w-24 h-24 rounded-full bg-gradient-to-br ${grad} opacity-10"></div>
+    <div class="flex items-start justify-between">
+      <div>
+        <div class="text-xs uppercase tracking-wider text-slate-500 font-medium">${label}</div>
+        <div class="text-3xl font-bold mt-2">${value}</div>
+        <div class="text-xs text-emerald-600 dark:text-emerald-400 mt-1 font-medium">${delta}</div>
+      </div>
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${grad} flex items-center justify-center text-white shadow-lg">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="${path}"/></svg>
+      </div>
+    </div>
+  </div>`;
+}
+function bindDashboard(){}
+
+/* ----- INSTITUTIONS ----- */
+function viewInstitutions() {
+  return `
+  <div class="p-6 lg:p-8 space-y-6 max-w-[1600px] mx-auto">
+    <div class="flex items-end justify-between flex-wrap gap-4">
+      <div>
+        <h1 class="text-2xl font-bold">Institutions</h1>
+        <p class="text-sm text-slate-500 mt-1">Manage tenant organizations — libraries, archives, museums & information centers</p>
+      </div>
+      <button id="btnNewInst" class="px-4 py-2 rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-sm font-medium shadow-lg shadow-brand-500/20 transition flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        Add Institution
+      </button>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-wrap gap-3 items-center">
+      <div class="relative flex-1 min-w-[200px]">
+        <svg class="absolute top-1/2 -translate-y-1/2 left-3 w-4 h-4 text-slate-400 rtl:left-auto rtl:right-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="instSearch" placeholder="Search by name, code or domain…" class="w-full pl-10 pr-4 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-brand-500 rtl:pl-4 rtl:pr-10"/>
+      </div>
+      <select id="filterType" class="px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none">
+        <option value="">All Types</option>
+        <option value="library">Libraries</option>
+        <option value="archive">Archives</option>
+        <option value="museum">Museums</option>
+        <option value="info-center">Information Centers</option>
+      </select>
+      <select id="filterStatus" class="px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none">
+        <option value="">All Statuses</option>
+        <option value="active">Active</option>
+        <option value="trial">Trial</option>
+        <option value="suspended">Suspended</option>
+      </select>
+      <select id="filterPlan" class="px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none">
+        <option value="">All Plans</option>
+        ${state.plans.map(p=>`<option value="${p.id}">${p.name}</option>`).join('')}
+      </select>
+    </div>
+
+    <!-- GRID -->
+    <div id="instGrid" class="grid md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+  </div>`;
+}
+function bindInstitutions() {
+  $('#btnNewInst').onclick = ()=>openInstForm();
+  const renderGrid = ()=>{
+    const q = $('#instSearch').value.toLowerCase();
+    const t = $('#filterType').value;
+    const s = $('#filterStatus').value;
+    const p = $('#filterPlan').value;
+    const list = state.institutions.filter(i=>{
+      if (q && !(i.name.toLowerCase().includes(q) || (i.nameAr||'').includes(q) || i.code.toLowerCase().includes(q) || (i.branding.domain||'').toLowerCase().includes(q))) return false;
+      if (t && i.type!==t) return false;
+      if (s && i.status!==s) return false;
+      if (p && i.planId!==p) return false;
+      return true;
+    });
+    $('#instGrid').innerHTML = list.length? list.map(instCard).join('') : `<div class="col-span-full text-center py-16 text-slate-500">No institutions match your filters.</div>`;
+    $$('[data-inst-id]').forEach(el=>{
+      const id = el.dataset.instId;
+      el.querySelector('[data-act="view"]').onclick = ()=>openInstDetail(id);
+      el.querySelector('[data-act="edit"]').onclick = ()=>openInstForm(id);
+      el.querySelector('[data-act="delete"]').onclick = ()=>deleteInst(id);
+      el.querySelector('[data-act="toggle"]').onclick = ()=>toggleStatus(id);
+    });
+  };
+  $('#instSearch').oninput = renderGrid;
+  $('#filterType').onchange = renderGrid;
+  $('#filterStatus').onchange = renderGrid;
+  $('#filterPlan').onchange = renderGrid;
+  renderGrid();
+}
+function instCard(i){
+  const plan = state.plans.find(p=>p.id===i.planId);
+  const uPct = pct(i.usage.records, plan?.limits.records||1);
+  const sPct = pct(i.usage.storageGB, (plan?.limits.storageGB||1));
+  return `
+  <div data-inst-id="${i.id}" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden hover:shadow-xl hover:shadow-brand-500/5 transition group">
+    <div class="h-20 relative card-grid" style="background:linear-gradient(135deg, ${i.branding.primary}22, ${i.branding.accent}22)">
+      <div class="absolute top-4 left-4 rtl:left-auto rtl:right-4 flex items-center gap-3">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-white text-sm font-bold shadow-lg" style="background:${i.branding.primary}">${i.branding.logoText}</div>
+        <div>
+          <div class="font-bold text-base leading-tight">${state.lang==='ar'?i.nameAr:i.name}</div>
+          <div class="text-xs text-slate-500 font-mono">${i.code}</div>
+        </div>
+      </div>
+      <span class="absolute top-4 right-4 rtl:right-auto rtl:left-4 text-xs px-2 py-1 rounded-full font-medium ${statusColor[i.status]}">${i.status}</span>
+    </div>
+    <div class="p-5 space-y-4">
+      <div class="flex items-center justify-between text-xs">
+        <span class="px-2 py-1 rounded-full font-medium ${typeColor[i.type]}">${state.lang==='ar'?typeLabelsAr[i.type]:typeLabels[i.type]}</span>
+        <span class="font-semibold" style="color:${plan?.color}">${plan?.name} · ${fmtMoney(plan?.price)}/mo</span>
+      </div>
+      <div class="space-y-2.5">
+        ${usageBar('Records', i.usage.records, plan?.limits.records||1, 'bg-brand-500')}
+        ${usageBar('Storage', i.usage.storageGB+' GB', (plan?.limits.storageGB||1)+' GB', 'bg-purple-500')}
+        ${usageBar('Users', i.usage.users, plan?.limits.users||1, 'bg-pink-500')}
+      </div>
+      <div class="flex items-center justify-between text-xs text-slate-500 pt-2 border-t border-slate-100 dark:border-slate-800">
+        <span>🌐 ${i.branding.domain||'—'}</span>
+        <span>📅 ${fmtDate(i.createdAt)}</span>
+      </div>
+      <div class="flex items-center gap-1 pt-1">
+        <button data-act="view" class="flex-1 px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-medium transition">View</button>
+        <button data-act="edit" class="flex-1 px-3 py-2 rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-xs font-medium transition">Edit</button>
+        <button data-act="toggle" class="px-3 py-2 rounded-lg bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300 hover:opacity-80 text-xs font-medium transition" title="Toggle status">${i.status==='suspended'?'▶':'⏸'}</button>
+        <button data-act="delete" class="px-3 py-2 rounded-lg bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300 hover:opacity-80 text-xs font-medium transition">✕</button>
+      </div>
+    </div>
+  </div>`;
+}
+function usageBar(label, used, total, color){
+  const p = pct(Number(String(used).replace(/[^0-9.]/g,'')), Number(String(total).replace(/[^0-9.]/g,'')));
+  return `
+    <div>
+      <div class="flex justify-between text-xs mb-1">
+        <span class="text-slate-500">${label}</span>
+        <span class="font-medium">${fmtNum(Number(String(used).replace(/[^0-9.]/g,'')))} / ${fmtNum(Number(String(total).replace(/[^0-9.]/g,'')))}</span>
+      </div>
+      <div class="h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden"><div class="h-full ${color} transition-all" style="width:${p}%"></div></div>
+    </div>`;
+}
+function openInstForm(id=null){
+  const i = id? state.institutions.find(x=>x.id===id) : { code:'', name:'', nameAr:'', type:'library', country:'', planId:state.plans[0].id, status:'active', contact:{email:'',phone:''}, branding:{primary:'#6366f1', accent:'#a855f7', logoText:'', domain:''} };
+  const body = `
+    <form id="instForm" class="space-y-4">
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="text-xs font-medium text-slate-600 dark:text-slate-400">Code *</label><input required name="code" value="${i.code}" class="mt-1 w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-brand-500 uppercase" placeholder="e.g. QNL"/></div>
+        <div><label class="text-xs font-medium text-slate-600 dark:text-slate-400">Type *</label>
+          <select required name="type" class="mt-1 w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-brand-500">
+            <option value="library" ${i.type==='library'?'selected':''}>Library</option>
+            <option value="archive" ${i.type==='archive'?'selected':''}>Archive</option>
+            <option value="museum" ${i.type==='museum'?'selected':''}>Museum</option>
+            <option value="info-center" ${i.type==='info-center'?'selected':''}>Information Center</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="text-xs font-medium text-slate-600 dark:text-slate-400">Name (EN) *</label><input required name="name" value="${i.name}" class="mt-1 w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-brand-500"/></div>
+        <div><label class="text-xs font-medium text-slate-600 dark:text-slate-400">Name (AR)</label><input dir="rtl" name="nameAr" value="${i.nameAr||''}" class="mt-1 w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-brand-500"/></div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="text-xs font-medium text-slate-600 dark:text-slate-400">Country Code</label><input name="country" value="${i.country}" maxlength="3" class="mt-1 w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-brand-500 uppercase"/></div>
+        <div><label class="text-xs font-medium text-slate-600 dark:text-slate-400">Plan *</label>
+          <select required name="planId" class="mt-1 w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-brand-500">
+            ${state.plans.map(p=>`<option value="${p.id}" ${i.planId===p.id?'selected':''}>${p.name} — ${fmtMoney(p.price)}/mo</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="text-xs font-medium text-slate-600 dark:text-slate-400">Status</label>
+          <select name="status" class="mt-1 w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-brand-500">
+            <option value="active" ${i.status==='active'?'selected':''}>Active</option>
+            <option value="trial" ${i.status==='trial'?'selected':''}>Trial</option>
+            <option value="suspended" ${i.status==='suspended'?'selected':''}>Suspended</option>
+          </select>
+        </div>
+        <div><label class="text-xs font-medium text-slate-600 dark:text-slate-400">Contact Email</label><input type="email" name="email" value="${i.contact.email}" class="mt-1 w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-brand-500"/></div>
+      </div>
+      <div class="grid grid-cols-3 gap-3">
+        <div><label class="text-xs font-medium text-slate-600 dark:text-slate-400">Brand Primary</label><input type="color" name="primary" value="${i.branding.primary}" class="mt-1 w-full h-10 rounded-lg bg-slate-100 dark:bg-slate-800 outline-none cursor-pointer"/></div>
+        <div><label class="text-xs font-medium text-slate-600 dark:text-slate-400">Brand Accent</label><input type="color" name="accent" value="${i.branding.accent}" class="mt-1 w-full h-10 rounded-lg bg-slate-100 dark:bg-slate-800 outline-none cursor-pointer"/></div>
+        <div><label class="text-xs font-medium text-slate-600 dark:text-slate-400">Logo Text</label><input name="logoText" value="${i.branding.logoText}" maxlength="5" class="mt-1 w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-brand-500 uppercase"/></div>
+      </div>
+      <div><label class="text-xs font-medium text-slate-600 dark:text-slate-400">Custom Domain</label><input name="domain" value="${i.branding.domain}" placeholder="catalog.institution.org" class="mt-1 w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-brand-500"/></div>
+    </form>`;
+  modal({
+    title: id? 'Edit Institution' : 'New Institution',
+    body,
+    actions: [
+      { id:'cancel', label:'Cancel' },
+      { id:'save', label: id?'Save Changes':'Create Institution', class:'bg-brand-500 hover:bg-brand-600 text-white', onClick: ()=>{
+        const f = $('#instForm');
+        if (!f.checkValidity()){ f.reportValidity(); return false; }
+        const d = Object.fromEntries(new FormData(f));
+        const payload = {
+          code: d.code.toUpperCase(), name: d.name, nameAr: d.nameAr, type: d.type, country: d.country.toUpperCase(),
+          planId: d.planId, status: d.status,
+          contact:{ email:d.email, phone:i.contact?.phone||'' },
+          branding:{ primary:d.primary, accent:d.accent, logoText:(d.logoText||d.code).toUpperCase().slice(0,5), domain:d.domain }
+        };
+        if (id){
+          const idx = state.institutions.findIndex(x=>x.id===id);
+          state.institutions[idx] = { ...state.institutions[idx], ...payload };
+          logAudit('institution.updated', { id, code: payload.code });
+          toast('Institution updated');
+        } else {
+          const newInst = { id:uid('inst'), tenantKey:'tn_'+payload.code.toLowerCase()+'_'+Math.random().toString(36).slice(2,6), createdAt:new Date().toISOString().slice(0,10), usage:{users:0,storageGB:0,records:0,aiCredits:0}, ...payload };
+          state.institutions.push(newInst);
+          logAudit('institution.created', { id:newInst.id, code:payload.code });
+          toast('Institution created');
+        }
+        saveState(); render();
+      }}
+    ]
+  });
+}
+function openInstDetail(id){
+  const i = state.institutions.find(x=>x.id===id);
+  const plan = state.plans.find(p=>p.id===i.planId);
+  modal({
+    title: state.lang==='ar'?i.nameAr:i.name,
+    body: `
+      <div class="space-y-5">
+        <div class="flex items-center gap-4 p-4 rounded-xl" style="background:linear-gradient(135deg, ${i.branding.primary}22, ${i.branding.accent}22)">
+          <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-white text-xl font-bold shadow-lg" style="background:${i.branding.primary}">${i.branding.logoText}</div>
+          <div class="flex-1">
+            <div class="font-bold text-lg">${i.name}</div>
+            <div class="text-sm text-slate-500">${i.nameAr||''}</div>
+            <div class="text-xs text-slate-500 mt-1 font-mono">Tenant Key: ${i.tenantKey}</div>
+          </div>
+          <span class="text-xs px-3 py-1.5 rounded-full font-medium ${statusColor[i.status]}">${i.status}</span>
+        </div>
+        <div class="grid grid-cols-2 gap-4 text-sm">
+          <div class="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl"><div class="text-xs text-slate-500 uppercase tracking-wider">Code</div><div class="font-semibold mt-1 font-mono">${i.code}</div></div>
+          <div class="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl"><div class="text-xs text-slate-500 uppercase tracking-wider">Type</div><div class="font-semibold mt-1">${typeLabels[i.type]}</div></div>
+          <div class="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl"><div class="text-xs text-slate-500 uppercase tracking-wider">Plan</div><div class="font-semibold mt-1" style="color:${plan?.color}">${plan?.name} · ${fmtMoney(plan?.price)}/mo</div></div>
+          <div class="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl"><div class="text-xs text-slate-500 uppercase tracking-wider">Domain</div><div class="font-semibold mt-1">${i.branding.domain||'—'}</div></div>
+        </div>
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Resource Usage vs Plan Limits</div>
+          <div class="space-y-2.5">
+            ${usageBar('Records', i.usage.records, plan.limits.records, 'bg-brand-500')}
+            ${usageBar('Storage', i.usage.storageGB+' GB', plan.limits.storageGB+' GB', 'bg-purple-500')}
+            ${usageBar('Users', i.usage.users, plan.limits.users, 'bg-pink-500')}
+            ${usageBar('AI Credits', i.usage.aiCredits, plan.limits.aiCredits, 'bg-amber-500')}
+          </div>
+        </div>
+      </div>`,
+    actions:[
+      { id:'edit', label:'Edit', class:'bg-brand-500 hover:bg-brand-600 text-white', onClick:()=>{ setTimeout(()=>openInstForm(id),100); }},
+      { id:'close', label:'Close' }
+    ]
+  });
+}
+function deleteInst(id){
+  const i = state.institutions.find(x=>x.id===id);
+  modal({
+    title:'Delete Institution?',
+    body:`<p class="text-sm text-slate-600 dark:text-slate-300">This will permanently delete <strong>${i.name}</strong> and all its tenant data. This action cannot be undone.</p>`,
+    actions:[
+      { id:'cancel', label:'Cancel' },
+      { id:'del', label:'Delete Permanently', class:'bg-rose-500 hover:bg-rose-600 text-white', onClick:()=>{
+        state.institutions = state.institutions.filter(x=>x.id!==id);
+        logAudit('institution.deleted', { id, code:i.code });
+        saveState(); render(); toast('Institution deleted','error');
+      }}
+    ]
+  });
+}
+function toggleStatus(id){
+  const i = state.institutions.find(x=>x.id===id);
+  i.status = i.status==='suspended'?'active':'suspended';
+  logAudit('institution.statusChanged', { id, to: i.status });
+  saveState(); render();
+  toast(`Institution ${i.status}`);
+}
+
+/* ----- PLANS & LIMITS ----- */
+function viewPlans(){
+  return `
+  <div class="p-6 lg:p-8 space-y-6 max-w-[1600px] mx-auto">
+    <div class="flex items-end justify-between flex-wrap gap-4">
+      <div>
+        <h1 class="text-2xl font-bold">Plans & Limits</h1>
+        <p class="text-sm text-slate-500 mt-1">Configure subscription tiers, resource quotas and feature gates per tenant</p>
+      </div>
+      <button id="btnNewPlan" class="px-4 py-2 rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-sm font-medium shadow-lg shadow-brand-500/20 transition flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        New Plan
+      </button>
+    </div>
+
+    <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-5">
+      ${state.plans.map(planCard).join('')}
+    </div>
+  </div>`;
+}
+function planCard(p){
+  const count = state.institutions.filter(i=>i.planId===p.id).length;
+  return `
+  <div class="relative bg-white dark:bg-slate-900 border ${p.featured?'border-purple-400 dark:border-purple-500 shadow-2xl shadow-purple-500/10':'border-slate-200 dark:border-slate-800'} rounded-2xl p-6 flex flex-col">
+    ${p.featured?'<div class="absolute -top-3 left-1/2 -translate-x-1/2 text-[10px] uppercase tracking-widest bg-gradient-to-r from-purple-500 to-pink-500 text-white px-3 py-1 rounded-full font-bold">Most Popular</div>':''}
+    <div class="flex items-start justify-between">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full" style="background:${p.color}"></span>
+          <h3 class="font-bold text-lg">${p.name}</h3>
+        </div>
+        <div class="mt-3 flex items-baseline gap-1">
+          <span class="text-4xl font-bold">${fmtMoney(p.price)}</span>
+          <span class="text-sm text-slate-500">/${p.cycle}</span>
+        </div>
+      </div>
+      <span class="text-xs text-slate-500">${count} tenant${count!==1?'s':''}</span>
+    </div>
+
+    <div class="mt-6 space-y-3">
+      <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Limits</div>
+      <div class="grid grid-cols-2 gap-2">
+        ${limitPill('Users', p.limits.users>=9999?'∞':fmtNum(p.limits.users))}
+        ${limitPill('Storage', p.limits.storageGB>=5000?'∞':p.limits.storageGB+' GB')}
+        ${limitPill('Records', p.limits.records>=9999999?'∞':fmtNum(p.limits.records))}
+        ${limitPill('AI Credits', p.limits.aiCredits>=99999?'∞':fmtNum(p.limits.aiCredits))}
+        ${limitPill('Branches', p.limits.branches>=99?'∞':p.limits.branches)}
+      </div>
+    </div>
+
+    <div class="mt-6 flex-1">
+      <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Features</div>
+      <ul class="space-y-1.5 text-sm">
+        ${p.features.map(f=>`<li class="flex items-start gap-2"><svg class="w-4 h-4 mt-0.5 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg><span>${f}</span></li>`).join('')}
+      </ul>
+    </div>
+
+    <div class="mt-6 flex gap-2">
+      <button data-plan-edit="${p.id}" class="flex-1 px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-medium transition">Edit</button>
+      <button data-plan-del="${p.id}" class="px-3 py-2 rounded-lg bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300 hover:opacity-80 text-sm font-medium transition">Delete</button>
+    </div>
+  </div>`;
+}
+function limitPill(l,v){ return `<div class="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/50 text-xs"><div class="text-slate-500">${l}</div><div class="font-bold mt-0.5">${v}</div></div>`; }
+function bindPlans(){
+  $('#btnNewPlan').onclick = ()=>openPlanForm();
+  $$('[data-plan-edit]').forEach(b=>b.onclick=()=>openPlanForm(b.dataset.planEdit));
+  $$('[data-plan-del]').forEach(b=>b.onclick=()=>{
+    const id = b.dataset.planDel;
+    const used = state.institutions.some(i=>i.planId===id);
+    if (used){ toast('Plan is assigned to tenants — cannot delete','error'); return; }
+    state.plans = state.plans.filter(p=>p.id!==id);
+    logAudit('plan.deleted',{id}); saveState(); render(); toast('Plan deleted','error');
+  });
+}
+function openPlanForm(id=null){
+  const p = id? state.plans.find(x=>x.id===id) : { id:uid('plan'), name:'', price:0, cycle:'monthly', limits:{users:10,storageGB:50,records:50000,aiCredits:1000,branches:1}, features:[''], color:'#6366f1', featured:false };
+  const body = `
+    <form id="planForm" class="space-y-4">
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="text-xs font-medium text-slate-600 dark:text-slate-400">Plan Name</label><input required name="name" value="${p.name}" class="mt-1 w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-brand-500"/></div>
+        <div><label class="text-xs font-medium text-slate-600 dark:text-slate-400">Color</label><input type="color" name="color" value="${p.color}" class="mt-1 w-full h-10 rounded-lg bg-slate-100 dark:bg-slate-800 outline-none cursor-pointer"/></div>
+      </div>
+      <div class="grid grid-cols-3 gap-3">
+        <div><label class="text-xs font-medium text-slate-600 dark:text-slate-400">Price ($)</label><input required type="number" min="0" name="price" value="${p.price}" class="mt-1 w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-brand-500"/></div>
+        <div><label class="text-xs font-medium text-slate-600 dark:text-slate-400">Cycle</label>
+          <select name="cycle" class="mt-1 w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-brand-500">
+            <option value="monthly" ${p.cycle==='monthly'?'selected':''}>Monthly</option>
+            <option value="yearly" ${p.cycle==='yearly'?'selected':''}>Yearly</option>
+          </select>
+        </div>
+        <div class="flex items-end"><label class="flex items-center gap-2 text-sm cursor-pointer"><input type="checkbox" name="featured" ${p.featured?'checked':''}/> Featured</label></div>
+      </div>
+
+      <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 pt-2">Limits</div>
+      <div class="grid grid-cols-3 gap-3">
+        <div><label class="text-xs text-slate-500">Users</label><input type="number" name="users" value="${p.limits.users}" class="mt-1 w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-brand-500"/></div>
+        <div><label class="text-xs text-slate-500">Storage (GB)</label><input type="number" name="storageGB" value="${p.limits.storageGB}" class="mt-1 w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-brand-500"/></div>
+        <div><label class="text-xs text-slate-500">Records</label><input type="number" name="records" value="${p.limits.records}" class="mt-1 w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-brand-500"/></div>
+        <div><label class="text-xs text-slate-500">AI Credits</label><input type="number" name="aiCredits" value="${p.limits.aiCredits}" class="mt-1 w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-brand-500"/></div>
+        <div><label class="text-xs text-slate-500">Branches</label><input type="number" name="branches" value="${p.limits.branches}" class="mt-1 w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-brand-500"/></div>
+      </div>
+
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Features (one per line)</div>
+        <textarea name="features" rows="4" class="w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-brand-500 font-mono">${p.features.join('\n')}</textarea>
+      </div>
+    </form>`;
+  modal({
+    title: id?'Edit Plan':'New Plan', body,
+    actions:[
+      { id:'cancel', label:'Cancel' },
+      { id:'save', label:id?'Save':'Create', class:'bg-brand-500 hover:bg-brand-600 text-white', onClick:()=>{
+        const f = $('#planForm'); if(!f.checkValidity()){f.reportValidity();return false;}
+        const d = Object.fromEntries(new FormData(f));
+        const payload = {
+          id: p.id, name:d.name, color:d.color, price:+d.price, cycle:d.cycle, featured:!!d.featured,
+          limits:{ users:+d.users, storageGB:+d.storageGB, records:+d.records, aiCredits:+d.aiCredits, branches:+d.branches },
+          features: d.features.split('\n').map(s=>s.trim()).filter(Boolean)
+        };
+        if (id){
+          const idx = state.plans.findIndex(x=>x.id===id);
+          state.plans[idx] = payload;
+          logAudit('plan.updated',{id});
+        } else {
+          state.plans.push(payload);
+          logAudit('plan.created',{id:payload.id});
+        }
+        saveState(); render(); toast(id?'Plan updated':'Plan created');
+      }}
+    ]
+  });
+}
+
+/* ----- SUBSCRIPTIONS ----- */
+function viewSubscriptions(){
+  return `
+  <div class="p-6 lg:p-8 space-y-6 max-w-[1600px] mx-auto">
+    <div class="flex items-end justify-between flex-wrap gap-4">
+      <div>
+        <h1 class="text-2xl font-bold">Subscriptions</h1>
+        <p class="text-sm text-slate-500 mt-1">Billing cycles, renewals and tenant entitlements</p>
+      </div>
+    </div>
+
+    <!-- Summary cards -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      ${kpiCard('Active Subscriptions', fmtNum(state.institutions.filter(i=>i.status==='active').length), 'billed monthly','from-emerald-500 to-teal-500','M9 12l2 2 4-4M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z')}
+      ${kpiCard('Trials', fmtNum(state.institutions.filter(i=>i.status==='trial').length), '14-day window','from-sky-500 to-blue-500','M12 8v4l3 3M12 22a10 10 0 100-20 10 10 0 000 20z')}
+      ${kpiCard('Suspended', fmtNum(state.institutions.filter(i=>i.status==='suspended').length), 'requires action','from-rose-500 to-pink-500','M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z')}
+      ${kpiCard('Projected MRR', fmtMoney(state.institutions.filter(i=>i.status==='active').reduce((s,i)=>s+(state.plans.find(p=>p.id===i.planId)?.price||0),0)), 'current month','from-brand-500 to-purple-500','M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6')}
+    </div>
+
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="bg-slate-50 dark:bg-slate-800/50 text-xs uppercase tracking-wider text-slate-500">
+            <tr>
+              <th class="text-left px-6 py-3 font-medium">Institution</th>
+              <th class="text-left px-6 py-3 font-medium">Plan</th>
+              <th class="text-left px-6 py-3 font-medium">Billing</th>
+              <th class="text-left px-6 py-3 font-medium">Status</th>
+              <th class="text-left px-6 py-3 font-medium">Since</th>
+              <th class="text-left px-6 py-3 font-medium">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+            ${state.institutions.map(i=>{
+              const plan = state.plans.find(p=>p.id===i.planId);
+              return `
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                <td class="px-6 py-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg flex items-center justify-center text-white text-[10px] font-bold" style="background:${i.branding.primary}">${i.branding.logoText}</div>
+                    <div>
+                      <div class="font-medium">${state.lang==='ar'?i.nameAr:i.name}</div>
+                      <div class="text-xs text-slate-500">${i.code}</div>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-6 py-4"><span class="font-semibold" style="color:${plan?.color}">${plan?.name}</span></td>
+                <td class="px-6 py-4"><span class="font-semibold">${fmtMoney(plan?.price)}</span><span class="text-xs text-slate-500"> /${plan?.cycle}</span></td>
+                <td class="px-6 py-4"><span class="text-xs px-2 py-1 rounded-full font-medium ${statusColor[i.status]}">${i.status}</span></td>
+                <td class="px-6 py-4 text-xs text-slate-500">${fmtDate(i.createdAt)}</td>
+                <td class="px-6 py-4">
+                  <div class="flex gap-1">
+                    <button data-sub-upgrade="${i.id}" class="px-2 py-1 rounded bg-brand-100 text-brand-700 dark:bg-brand-950 dark:text-brand-300 text-xs font-medium hover:opacity-80">Upgrade</button>
+                    <button data-sub-toggle="${i.id}" class="px-2 py-1 rounded bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300 text-xs font-medium hover:opacity-80">${i.status==='suspended'?'Resume':'Suspend'}</button>
+                  </div>
+                </td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>`;
+}
+function bindSubscriptions(){
+  $$('[data-sub-upgrade]').forEach(b=>b.onclick=()=>upgradePrompt(b.dataset.subUpgrade));
+  $$('[data-sub-toggle]').forEach(b=>b.onclick=()=>toggleStatus(b.dataset.subToggle));
+}
+function upgradePrompt(id){
+  const i = state.institutions.find(x=>x.id===id);
+  const body = `
+    <div class="space-y-3">
+      <p class="text-sm text-slate-600 dark:text-slate-300">Change subscription plan for <strong>${i.name}</strong></p>
+      <div class="grid gap-2">
+        ${state.plans.map(p=>`
+          <label class="flex items-center gap-3 p-3 rounded-xl border ${i.planId===p.id?'border-brand-500 bg-brand-50 dark:bg-brand-950/30':'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50'} cursor-pointer transition">
+            <input type="radio" name="newPlan" value="${p.id}" ${i.planId===p.id?'checked':''} class="accent-brand-500"/>
+            <span class="w-2.5 h-2.5 rounded-full" style="background:${p.color}"></span>
+            <span class="flex-1 font-medium">${p.name}</span>
+            <span class="text-sm text-slate-500">${fmtMoney(p.price)}/${p.cycle}</span>
+          </label>`).join('')}
+      </div>
+    </div>`;
+  modal({ title:'Change Subscription Plan', body, actions:[
+    { id:'cancel', label:'Cancel' },
+    { id:'save', label:'Apply Change', class:'bg-brand-500 hover:bg-brand-600 text-white', onClick:()=>{
+      const v = document.querySelector('input[name="newPlan"]:checked')?.value;
+      if (!v) return false;
+      i.planId = v; logAudit('subscription.upgraded',{id, to:v}); saveState(); render(); toast('Subscription updated');
+    }}
+  ]});
+}
+
+/* ----- TENANT ISOLATION ----- */
+function viewIsolation(){
+  const d = state.isolationDefaults;
+  return `
+  <div class="p-6 lg:p-8 space-y-6 max-w-[1600px] mx-auto">
+    <div class="flex items-end justify-between flex-wrap gap-4">
+      <div>
+        <h1 class="text-2xl font-bold">Tenant Isolation</h1>
+        <p class="text-sm text-slate-500 mt-1">Data segregation, encryption, residency and security policies per tenant</p>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-5">
+      <div class="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6">
+        <h3 class="font-semibold mb-4">Platform-wide Isolation Policy</h3>
+        <div class="space-y-5">
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="text-xs font-medium text-slate-500 uppercase tracking-wider">Data Residency</label>
+              <select id="isoResidency" class="mt-1 w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none">
+                <option ${d.dataResidency==='GCC'?'selected':''}>GCC</option>
+                <option ${d.dataResidency==='EU'?'selected':''}>EU</option>
+                <option ${d.dataResidency==='US'?'selected':''}>US</option>
+                <option ${d.dataResidency==='APAC'?'selected':''}>APAC</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs font-medium text-slate-500 uppercase tracking-wider">Schema Isolation Mode</label>
+              <select id="isoSchema" class="mt-1 w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm outline-none">
+                <option value="shared-schema-with-rls" ${d.schemaIsolation==='shared-schema-with-rls'?'selected':''}>Shared Schema + RLS</option>
+                <option value="per-tenant-schema" ${d.schemaIsolation==='per-tenant-schema'?'selected':''}>Per-Tenant Schema</option>
+                <option value="per-tenant-database" ${d.schemaIsolation==='per-tenant-database'?'selected':''}>Per-Tenant Database</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="text-xs font-medium text-slate-500 uppercase tracking-wider">Backup Frequency</label>
+            <div class="mt-2 grid grid-cols-4 gap-2">
+              ${['hourly','daily','weekly','monthly'].map(x=>`<button data-backup="${x}" class="px-3 py-2 rounded-lg text-xs font-medium border ${d.backupFrequency===x?'bg-brand-500 border-brand-500 text-white':'border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'}">${x}</button>`).join('')}
+            </div>
+          </div>
+          <div class="space-y-3 pt-2">
+            ${toggleRow('isoEncRest','Encryption at Rest (AES-256)','All tenant data encrypted on disk',d.encryptionAtRest)}
+            ${toggleRow('isoEncTrans','Encryption in Transit (TLS 1.3)','Enforce HTTPS for all tenant traffic',d.encryptionInTransit)}
+            ${toggleRow('isoRLS','Row-Level Security','PostgreSQL RLS policies enforced per tenant_key',d.rowLevelSecurity)}
+            ${toggleRow('isoMFA','MFA Required for Admins','Enforce multi-factor auth on tenant admin accounts',d.mfaRequired)}
+            ${toggleRow('isoSSO','Enforce SSO','Require SAML/OIDC for all tenant users',d.ssoEnforced)}
+          </div>
+        </div>
+        <div class="mt-6 flex justify-end">
+          <button id="btnSaveIso" class="px-5 py-2 rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-sm font-medium">Save Policy</button>
+        </div>
+      </div>
+
+      <div class="space-y-5">
+        <div class="bg-gradient-to-br from-brand-500 to-purple-600 rounded-2xl p-6 text-white">
+          <div class="flex items-center gap-2 text-xs uppercase tracking-widest opacity-80"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z"/></svg>Security Posture</div>
+          <div class="mt-2 text-4xl font-bold">${isolationScore(d)}<span class="text-xl opacity-60">/100</span></div>
+          <div class="mt-1 text-xs opacity-80">Based on current isolation policies</div>
+          <div class="mt-4 h-2 bg-white/20 rounded-full overflow-hidden"><div class="h-full bg-white" style="width:${isolationScore(d)}%"></div></div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5">
+          <h4 class="font-semibold mb-3 text-sm">Compliance Standards</h4>
+          <div class="flex flex-wrap gap-2">
+            ${['ISO 27001','GDPR','SOC 2','NCA-ECC','PDPL','HIPAA-Ready'].map(s=>`<span class="text-xs px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900 font-medium">✓ ${s}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Per-tenant isolation -->
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6">
+      <h3 class="font-semibold mb-1">Per-Tenant Overrides</h3>
+      <p class="text-xs text-slate-500 mb-4">Specific isolation settings applied to individual institutions</p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="text-xs uppercase tracking-wider text-slate-500">
+            <tr>
+              <th class="text-left py-2 font-medium">Tenant</th>
+              <th class="text-center py-2 font-medium">RLS</th>
+              <th class="text-center py-2 font-medium">Enc-Rest</th>
+              <th class="text-center py-2 font-medium">MFA</th>
+              <th class="text-center py-2 font-medium">SSO</th>
+              <th class="text-left py-2 font-medium">Residency</th>
+              <th class="text-left py-2 font-medium">IP Allowlist</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+            ${state.institutions.map(i=>`
+              <tr>
+                <td class="py-3">
+                  <div class="flex items-center gap-2">
+                    <div class="w-7 h-7 rounded flex items-center justify-center text-white text-[10px] font-bold" style="background:${i.branding.primary}">${i.branding.logoText}</div>
+                    <span class="font-medium">${i.name}</span>
+                  </div>
+                </td>
+                <td class="text-center"><span class="text-emerald-500">●</span></td>
+                <td class="text-center"><span class="text-emerald-500">●</span></td>
+                <td class="text-center"><span class="${d.mfaRequired?'text-emerald-500':'text-slate-400'}">●</span></td>
+                <td class="text-center"><span class="${i.planId==='enterprise'?'text-emerald-500':'text-slate-400'}">●</span></td>
+                <td class="text-xs">${d.dataResidency}</td>
+                <td class="text-xs font-mono text-slate-500">${(d.ipAllowlist||[]).length||'—'}</td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>`;
+}
+function toggleRow(id,label,desc,val){
+  return `
+  <div class="flex items-center justify-between">
+    <div>
+      <div class="text-sm font-medium">${label}</div>
+      <div class="text-xs text-slate-500">${desc}</div>
+    </div>
+    <label class="switch"><input type="checkbox" id="${id}" ${val?'checked':''}/><span class="slider"></span></label>
+  </div>`;
+}
+function isolationScore(d){
+  let s = 50;
+  if (d.encryptionAtRest) s+=10;
+  if (d.encryptionInTransit) s+=10;
+  if (d.rowLevelSecurity) s+=10;
+  if (d.mfaRequired) s+=10;
+  if (d.schemaIsolation!=='shared-schema-with-rls') s+=5;
+  if (d.backupFrequency==='hourly') s+=5;
+  return Math.min(100,s);
+}
+function bindIsolation(){
+  $$('[data-backup]').forEach(b=>b.onclick=()=>{
+    state.isolationDefaults.backupFrequency = b.dataset.backup;
+    saveState(); render();
+  });
+  $('#btnSaveIso').onclick = ()=>{
+    state.isolationDefaults.dataResidency = $('#isoResidency').value;
+    state.isolationDefaults.schemaIsolation = $('#isoSchema').value;
+    state.isolationDefaults.encryptionAtRest = $('#isoEncRest').checked;
+    state.isolationDefaults.encryptionInTransit = $('#isoEncTrans').checked;
+    state.isolationDefaults.rowLevelSecurity = $('#isoRLS').checked;
+    state.isolationDefaults.mfaRequired = $('#isoMFA').checked;
+    state.isolationDefaults.ssoEnforced = $('#isoSSO').checked;
+    logAudit('isolation.policyUpdated', state.isolationDefaults);
+    saveState(); render(); toast('Isolation policy saved');
+  };
+}
+
+/* ----- BRANDING ----- */
+function viewBranding(){
+  return `
+  <div class="p-6 lg:p-8 space-y-6 max-w-[1600px] mx-auto">
+    <div class="flex items-end justify-between flex-wrap gap-4">
+      <div>
+        <h1 class="text-2xl font-bold">Branding</h1>
+        <p class="text-sm text-slate-500 mt-1">White-label, theming and custom domains per tenant</p>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-5">
+      ${state.institutions.map(i=>`
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
+          <!-- Preview -->
+          <div class="relative h-44 card-grid" style="background:linear-gradient(135deg, ${i.branding.primary}, ${i.branding.accent})">
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="text-center">
+                <div class="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-white/20 backdrop-blur text-white text-2xl font-bold mb-3 border border-white/30">${i.branding.logoText}</div>
+                <div class="text-white font-bold text-xl">${state.lang==='ar'?i.nameAr:i.name}</div>
+                <div class="text-white/80 text-xs mt-1">Discovery Portal Preview</div>
+              </div>
+            </div>
+            <div class="absolute bottom-3 right-3 rtl:right-auto rtl:left-3 text-white/80 text-[10px] bg-black/20 backdrop-blur px-2 py-1 rounded font-mono">${i.branding.domain||'no domain'}</div>
+          </div>
+          <!-- Controls -->
+          <div class="p-5 space-y-3" data-brand-id="${i.id}">
+            <div class="flex items-center gap-2 text-sm">
+              <label class="text-slate-500 w-24">Primary</label>
+              <input type="color" value="${i.branding.primary}" data-brand-field="primary" class="w-10 h-8 rounded cursor-pointer bg-transparent"/>
+              <input type="text" value="${i.branding.primary}" data-brand-field="primary-text" class="flex-1 px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 text-xs font-mono outline-none"/>
+            </div>
+            <div class="flex items-center gap-2 text-sm">
+              <label class="text-slate-500 w-24">Accent</label>
+              <input type="color" value="${i.branding.accent}" data-brand-field="accent" class="w-10 h-8 rounded cursor-pointer bg-transparent"/>
+              <input type="text" value="${i.branding.accent}" data-brand-field="accent-text" class="flex-1 px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 text-xs font-mono outline-none"/>
+            </div>
+            <div class="flex items-center gap-2 text-sm">
+              <label class="text-slate-500 w-24">Logo Text</label>
+              <input type="text" value="${i.branding.logoText}" data-brand-field="logoText" maxlength="5" class="flex-1 px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 text-sm font-bold uppercase outline-none"/>
+            </div>
+            <div class="flex items-center gap-2 text-sm">
+              <label class="text-slate-500 w-24">Domain</label>
+              <input type="text" value="${i.branding.domain||''}" data-brand-field="domain" placeholder="catalog.institution.org" class="flex-1 px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 text-sm outline-none"/>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+              <button data-brand-reset="${i.id}" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-medium">Reset</button>
+              <button data-brand-save="${i.id}" class="px-3 py-1.5 rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-xs font-medium">Save Branding</button>
+            </div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  </div>`;
+}
+function bindBranding(){
+  $$('[data-brand-id]').forEach(card=>{
+    const id = card.dataset.brandId;
+    const inst = state.institutions.find(x=>x.id===id);
+    const color = card.querySelector('[data-brand-field="primary"]');
+    const colorText = card.querySelector('[data-brand-field="primary-text"]');
+    const accent = card.querySelector('[data-brand-field="accent"]');
+    const accentText = card.querySelector('[data-brand-field="accent-text"]');
+    const logo = card.querySelector('[data-brand-field="logoText"]');
+    const domain = card.querySelector('[data-brand-field="domain"]');
+    color.oninput = e=>{ colorText.value = e.target.value; livePreview(id); };
+    colorText.oninput = e=>{ if(/^#[0-9a-f]{6}$/i.test(e.target.value)){color.value=e.target.value; livePreview(id);} };
+    accent.oninput = e=>{ accentText.value = e.target.value; livePreview(id); };
+    accentText.oninput = e=>{ if(/^#[0-9a-f]{6}$/i.test(e.target.value)){accent.value=e.target.value; livePreview(id);} };
+    logo.oninput = livePreview.bind(null,id);
+    domain.oninput = livePreview.bind(null,id);
+
+    function livePreview(id){
+      const i = state.institutions.find(x=>x.id===id);
+      i.branding.primary = color.value;
+      i.branding.accent = accent.value;
+      i.branding.logoText = logo.value.toUpperCase();
+      i.branding.domain = domain.value;
+      // update the preview gradient without full re-render
+      const preview = card.parentElement;
+      const grad = preview.querySelector('[style*="linear-gradient"]');
+      if (grad) grad.style.background = `linear-gradient(135deg, ${color.value}, ${accent.value})`;
+      const logoEl = preview.querySelector('[style*="background:"]');
+      const domLabel = preview.querySelector('.font-mono');
+      if (domLabel) domLabel.textContent = domain.value || 'no domain';
+    }
+  });
+  $$('[data-brand-save]').forEach(b=>b.onclick=()=>{
+    const id = b.dataset.brandSave;
+    logAudit('branding.updated',{id});
+    saveState(); toast('Branding saved');
+  });
+  $$('[data-brand-reset]').forEach(b=>b.onclick=()=>{
+    const id = b.dataset.brandReset;
+    const i = state.institutions.find(x=>x.id===id);
+    i.branding = { primary:'#6366f1', accent:'#a855f7', logoText:i.code.slice(0,4), domain:'' };
+    saveState(); render(); toast('Branding reset');
+  });
+}
+
+/* ----- AUDIT ----- */
+function viewAudit(){
+  return `
+  <div class="p-6 lg:p-8 space-y-6 max-w-[1600px] mx-auto">
+    <div>
+      <h1 class="text-2xl font-bold">Audit Log</h1>
+      <p class="text-sm text-slate-500 mt-1">Immutable event trail across all tenants</p>
+    </div>
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
+      ${state.audit.length===0? `<div class="p-10 text-center text-slate-500 text-sm">No events recorded yet. Perform an action to see audit entries.</div>` : `
+      <table class="w-full text-sm">
+        <thead class="bg-slate-50 dark:bg-slate-800/50 text-xs uppercase tracking-wider text-slate-500">
+          <tr>
+            <th class="text-left px-6 py-3 font-medium">Time</th>
+            <th class="text-left px-6 py-3 font-medium">Event</th>
+            <th class="text-left px-6 py-3 font-medium">Actor</th>
+            <th class="text-left px-6 py-3 font-medium">Details</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+          ${state.audit.slice(0,50).map(a=>`
+            <tr>
+              <td class="px-6 py-3 text-xs font-mono text-slate-500">${new Date(a.at).toLocaleString()}</td>
+              <td class="px-6 py-3"><span class="text-xs px-2 py-1 rounded bg-brand-50 text-brand-700 dark:bg-brand-950/60 dark:text-brand-300 font-mono">${a.action}</span></td>
+              <td class="px-6 py-3 text-xs">${a.by}</td>
+              <td class="px-6 py-3 text-xs font-mono text-slate-500 truncate max-w-xs">${JSON.stringify(a.meta)}</td>
+            </tr>`).join('')}
+        </tbody>
+      </table>`}
+    </div>
+  </div>`;
+}
+
+/* ---------- Global handlers ---------- */
+$('#btnTheme').onclick = ()=>{
+  state.theme = state.theme==='dark'?'light':'dark';
+  applyTheme(); saveState();
+};
+$('#btnLang').onclick = ()=>{
+  state.lang = state.lang==='en'?'ar':'en';
+  applyLang(); saveState(); render();
+};
+$$('.nav-link').forEach(a=>a.addEventListener('click', e=>{
+  e.preventDefault();
+  setRoute(a.dataset.route);
+}));
+$('#globalSearch').addEventListener('input', e=>{
+  if (state.route==='institutions'){
+    const si = $('#instSearch'); if (si){ si.value = e.target.value; si.dispatchEvent(new Event('input')); }
+  }
+});
+
+function applyTheme(){
+  const dark = state.theme==='dark';
+  document.documentElement.classList.toggle('dark', dark);
+  $('#iconSun').classList.toggle('hidden', !dark);
+  $('#iconMoon').classList.toggle('hidden', dark);
+}
+function applyLang(){
+  const ar = state.lang==='ar';
+  document.documentElement.lang = ar?'ar':'en';
+  document.documentElement.dir = ar?'rtl':'ltr';
+  $$('[data-i18n]').forEach(el=>{
+    const k = el.dataset.i18n;
+    if (I18N[state.lang][k]) el.textContent = I18N[state.lang][k];
+  });
+}
+
+/* ---------- Clock ---------- */
+setInterval(()=>{
+  const c = $('#clock'); if (c) c.textContent = new Date().toLocaleTimeString();
+}, 1000);
+
+/* ---------- Init ---------- */
+applyTheme();
+setRoute(state.route || 'dashboard');
+logAudit('session.started', { at: new Date().toISOString() });
+</script>
+</body>
+</html>

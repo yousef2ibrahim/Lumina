@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumina — Staff Interface</title>
+  <link rel="icon" type="image/x-icon" href="img/logo darkmode.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class=""><img src="img/logo.png" style="width: 40px; height: 40px;" alt=""></div>
+    <div class="sidebar-brand-text">Lumina</div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Main</div>
+      <a class="nav-item active" data-page="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Library Operations</div>
+      <a class="nav-item" data-page="collection">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Collection Management
+        <span class="nav-badge" id="collectionBadge">0</span>
+      </a>
+      <a class="nav-item" data-page="cataloging" href="">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        Cataloging & Metadata
+        <span class="nav-badge warn" id="uncatalogedBadge">0</span>
+      </a>
+      <a class="nav-item" data-page="marc-bf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+        MARC21 & BIBFRAME
+      </a>
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="sidebar-avatar">DR</div>
+    <div class="sidebar-user-info">
+      <div class="sidebar-user-name">Mo3taz Ahmed</div>
+      <div class="sidebar-user-role">Senior Cataloger</div>
+    </div>
+  </div>
+</aside>
+
+<div class="main-wrapper">
+  <header class="topbar">
+    <div class="topbar-title" id="pageTitle">Dashboard</div>
+    <div class="topbar-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="globalSearch" placeholder="Search records, authors, titles...">
+    </div>
+    <div class="topbar-actions">
+      <div style="position:relative">
+        <button class="topbar-btn" id="notifBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notif-dot" id="notifDot"></span>
+        </button>
+        <div class="notif-panel" id="notifPanel">
+          <div class="notif-panel-header">
+            <h4>Notifications</h4>
+            <button class="btn btn-sm btn-ghost" id="clearNotifBtn">Clear all</button>
+          </div>
+          <div class="notif-panel-body" id="notifBody"></div>
+        </div>
+      </div>
+      <div style="position:relative">
+        <button class="user-menu-btn" id="userMenuBtn">
+          <div class="user-menu-avatar">RW</div>
+          <span class="user-menu-name">Mo3taz Ahmed</span>
+        </button>
+        <div class="dropdown" id="userDropdown" style="min-width:180px">
+          <div style="padding:12px 16px;border-bottom:1px solid var(--border)">
+            <div style="font-size:13px;font-weight:600">Mo3taz Ahmed</div>
+            <div style="font-size:11px;color:var(--text-muted)">Senior Cataloger</div>
+          </div>
+          <div class="dropdown-item" id="profileMenuItem">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            My Profile
+          </div>
+          <div class="dropdown-item" id="settingsMenuItem">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            Settings
+          </div>
+          <div class="dropdown-divider"></div>
+          <div class="dropdown-item danger" id="signOutMenuItem">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Sign Out
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="content-area">
+    <div class="page active" id="page-dashboard">
+      <div class="stats-grid" id="statsGrid"></div>
+      <div class="quick-actions">
+        <h3>Quick Actions</h3>
+        <div class="quick-actions-grid">
+          <a class="qa-btn primary" id="addResourceBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add New Resource
+          </a>
+          <button class="qa-btn" id="browseCollectionBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            Browse Collection
+          </button>
+          <button class="qa-btn" id="startCatalogingBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Start Cataloging
+          </button>
+          <button class="qa-btn" id="exportJsonBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export JSON
+          </button>
+          <button class="qa-btn" id="exportXmlBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            Export XML
+          </button>
+        </div>
+      </div>
+      <div class="recent-table">
+        <div class="recent-table-header">
+          <h3>Recently Added Records</h3>
+          <button class="btn btn-sm btn-ghost" id="viewAllBtn">View All →</button>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Title</th><th>Author</th><th>Type</th><th>Status</th><th>Added</th></tr>
+            </thead>
+            <tbody id="recentTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="page" id="page-collection">
+      <div class="table-controls">
+        <div class="table-controls-left">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" class="search-input" id="collectionSearch" placeholder="Search records...">
+          </div>
+          <button class="filter-btn" id="filterToggle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+            Filters
+          </button>
+          <span class="record-count" id="recordCount"></span>
+        </div>
+        <div class="table-controls-right">
+          <button class="qa-btn primary" id="addResourceBtn2" style="font-size:12px;padding:7px 14px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Resource
+          </button>
+          <button class="qa-btn" id="exportBtn" style="font-size:12px;padding:7px 14px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-panel" id="filterPanel">
+        <h4>Filter Records</h4>
+        <div class="filter-grid">
+          <div class="filter-group">
+            <label>Status</label>
+            <select id="filterStatus">
+              <option value="">All</option>
+              <option value="Cataloged">Cataloged</option>
+              <option value="Uncataloged">Uncataloged</option>
+              <option value="Draft">Draft</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Type</label>
+            <select id="filterType">
+              <option value="">All</option>
+              <option value="Book">Book</option>
+              <option value="Article">Article</option>
+              <option value="Research">Research</option>
+              <option value="Journal">Journal</option>
+              <option value="Course">Course</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Category</label>
+            <select id="filterCategory">
+              <option value="">All</option>
+              <option value="Science">Science</option>
+              <option value="Humanities">Humanities</option>
+              <option value="Technology">Technology</option>
+              <option value="Medicine">Medicine</option>
+              <option value="Engineering">Engineering</option>
+              <option value="Arts">Arts</option>
+              <option value="Social Sciences">Social Sciences</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Language</label>
+            <select id="filterLanguage">
+              <option value="">All</option>
+              <option value="English">English</option>
+              <option value="French">French</option>
+              <option value="Spanish">Spanish</option>
+              <option value="German">German</option>
+              <option value="Chinese">Chinese</option>
+              <option value="Japanese">Japanese</option>
+            </select>
+          </div>
+        </div>
+        <div class="filter-actions">
+          <button class="btn btn-sm btn-secondary" id="clearFiltersBtn">Clear Filters</button>
+          <button class="btn btn-sm btn-primary" id="applyFiltersBtn">Apply</button>
+        </div>
+      </div>
+
+      <div class="bulk-bar" id="bulkBar">
+        <span class="bulk-count" id="bulkCount">0 selected</span>
+        <button class="bulk-btn" id="bulkCatBtn">Categorize</button>
+        <button class="bulk-btn" id="bulkStatusBtn">Assign Status</button>
+        <button class="bulk-btn danger" id="bulkDelBtn">Delete Selected</button>
+        <button class="bulk-btn" id="bulkClearBtn">Clear</button>
+      </div>
+
+      <div class="table-wrapper">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:36px"><input type="checkbox" class="custom-cb" id="selectAll"></th>
+                <th id="sortTitle">Title <span class="sort-icon">&#8597;</span></th>
+                <th id="sortAuthor">Author <span class="sort-icon">&#8597;</span></th>
+                <th id="sortType">Type <span class="sort-icon">&#8597;</span></th>
+                <th id="sortCategory">Category <span class="sort-icon">&#8597;</span></th>
+                <th id="sortLanguage">Language <span class="sort-icon">&#8597;</span></th>
+                <th id="sortYear">Year <span class="sort-icon">&#8597;</span></th>
+                <th id="sortStatus">Status <span class="sort-icon">&#8597;</span></th>
+                <th id="sortAvail">Available <span class="sort-icon">&#8597;</span></th>
+                <th id="sortSource">Source <span class="sort-icon">&#8597;</span></th>
+                <th id="sortUpdated">Updated <span class="sort-icon">&#8597;</span></th>
+                <th style="width:140px">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="collectionTableBody"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="pagination"></div>
+      </div>
+    </div>
+
+    <div class="page" id="page-cataloging">
+      <div class="cataloging-header">
+        <div>
+          <h2>Cataloging & Metadata</h2>
+          <p style="font-size:13px;color:var(--text-muted);margin-top:4px">Manage and enrich your collection metadata</p>
+        </div>
+        <button class="btn btn-primary" id="catalogingAddBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          New Resource
+        </button>
+      </div>
+      <div class="cataloging-cards" id="catalogingCards"></div>
+      <div class="table-wrapper">
+        <div style="padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between">
+          <h3 style="font-size:14px;font-weight:600">Records Requiring Cataloging</h3>
+          <button class="btn btn-sm btn-primary" id="aiCatalogBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10"/></svg>
+            Run AI Processing
+          </button>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Title</th><th>Author</th><th>Type</th><th>Source</th><th>Added</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="catalogingTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="page" id="page-marc-bf">
+      <div class="coming-soon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+        <h3>MARC21 & BIBFRAME Conversion</h3>
+        <p>This module allows bidirectional conversion between MARC21 and BIBFRAME formats. Batch conversion tools and field mapping editor are currently under development.</p>
+        <button class="btn btn-secondary" id="marcBackBtn" style="margin-top:16px">Back to Dashboard</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="detail-overlay" id="detailOverlay"></div>
+<div class="detail-panel" id="detailPanel">
+  <div class="detail-panel-header">
+    <h3 id="detailPanelTitle">Record Details</h3>
+    <button class="detail-panel-close" id="detailCloseBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="detail-panel-tabs">
+    <div class="detail-tab active" data-tab="metadata">Metadata</div>
+    <div class="detail-tab" data-tab="files">Files</div>
+    <div class="detail-tab" data-tab="history">History</div>
+    <div class="detail-tab" data-tab="ai">AI Suggestions</div>
+  </div>
+  <div class="detail-panel-body">
+    <div class="detail-tab-content active" id="detailTabMetadata"></div>
+    <div class="detail-tab-content" id="detailTabFiles"></div>
+    <div class="detail-tab-content" id="detailTabHistory"></div>
+    <div class="detail-tab-content" id="detailTabAi"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="resourceModal">
+  <div class="modal" style="max-width:740px">
+    <div class="modal-header">
+      <h3 id="resourceModalTitle">Add New Resource</h3>
+      <button class="modal-close" id="resourceModalClose">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Title *</label>
+          <input type="text" class="form-input" id="resTitle" placeholder="Resource title">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Author *</label>
+          <input type="text" class="form-input" id="resAuthor" placeholder="Author name">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Resource Type</label>
+          <select class="form-select" id="resType">
+            <option value="Book">Book</option>
+            <option value="Article">Article</option>
+            <option value="Research">Research</option>
+            <option value="Journal">Journal</option>
+            <option value="Course">Course</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <select class="form-select" id="resCategory">
+            <option value="Science">Science</option>
+            <option value="Humanities">Humanities</option>
+            <option value="Technology">Technology</option>
+            <option value="Medicine">Medicine</option>
+            <option value="Engineering">Engineering</option>
+            <option value="Arts">Arts</option>
+            <option value="Social Sciences">Social Sciences</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Language</label>
+          <select class="form-select" id="resLanguage">
+            <option value="English">English</option>
+            <option value="French">French</option>
+            <option value="Spanish">Spanish</option>
+            <option value="German">German</option>
+            <option value="Chinese">Chinese</option>
+            <option value="Japanese">Japanese</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Publication Year</label>
+          <input type="number" class="form-input" id="resYear" placeholder="e.g. 2024">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Status</label>
+          <select class="form-select" id="resStatus">
+            <option value="Uncataloged">Uncataloged</option>
+            <option value="Cataloged">Cataloged</option>
+            <option value="Draft">Draft</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Availability</label>
+          <select class="form-select" id="resAvailability">
+            <option value="Available">Available</option>
+            <option value="Borrowed">Borrowed</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Subjects / Tags</label>
+        <input type="text" class="form-input" id="resSubjects" placeholder="Comma-separated subjects">
+        <div class="form-hint">e.g. Machine Learning, Artificial Intelligence</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">ISBN / ISSN</label>
+        <input type="text" class="form-input" id="resIsbn" placeholder="ISBN-13 or ISSN">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Publisher</label>
+        <input type="text" class="form-input" id="resPublisher" placeholder="Publisher name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Description / Abstract</label>
+        <textarea class="form-textarea" id="resDescription" placeholder="Brief description of the resource..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" id="resourceModalCancel">Cancel</button>
+      <button class="btn btn-primary" id="resourceModalSave">Save Resource</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="bulkModal">
+  <div class="modal" style="max-width:420px">
+    <div class="modal-header">
+      <h3 id="bulkModalTitle">Bulk Action</h3>
+      <button class="modal-close" id="bulkModalClose">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="bulkModalBody"></div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" id="bulkModalCancel">Cancel</button>
+      <button class="btn btn-primary" id="bulkModalConfirm">Apply</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="catalogingModal">
+  <div class="modal" style="max-width:740px">
+    <div class="modal-header">
+      <h3 id="catalogingModalTitle">Catalog Record</h3>
+      <button class="modal-close" id="catalogingModalClose">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="catalogingModalBody"></div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" id="catalogingModalCancel">Cancel</button>
+      <button class="btn btn-primary" id="catalogingModalSave">Complete Cataloging</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+var records = [];
+var currentPage = 1;
+var perPage = 10;
+var sortField = 'id';
+var sortDir = 'desc';
+var filteredRecords = [];
+var selectedIds = new Set();
+var editingId = null;
+var viewingRecord = null;
+var bulkActionType = '';
+
+var notifications = [
+  {id:1,type:'info',text:'New record imported from IEEE database',time:'5 min ago',read:false},
+  {id:2,type:'success',text:'AI cataloging completed for 3 records',time:'1 hour ago',read:false},
+  {id:3,type:'warning',text:'7 records still awaiting cataloging',time:'2 hours ago',read:true},
+  {id:4,type:'info',text:'System update scheduled for tonight at 2 AM',time:'3 hours ago',read:true},
+  {id:5,type:'success',text:'Export completed: 24 records in JSON format',time:'5 hours ago',read:true}
+];
+
+var MOCK_RECORDS = [
+  {id:1,title:"Deep Learning: Foundations and Applications",author:"Yann LeCun, Yoshua Bengio",type:"Book",category:"Technology",language:"English",year:2024,status:"Cataloged",availability:"Available",source:"Manual",subjects:["Deep Learning","Neural Networks","AI"],isbn:"978-0123456789",publisher:"Academic Press",description:"Comprehensive overview of deep learning architectures and their applications in modern AI systems.",files:[{name:"dl_foundation.pdf",size:"4.2 MB",type:"pdf"},{name:"cover.jpg",size:"1.8 MB",type:"img"}],history:[{action:"Record created",date:"2024-11-15 09:30"},{action:"Metadata enriched",date:"2024-11-16 14:20"},{action:"Cataloged by Dr. Walsh",date:"2024-11-18 11:45"}],ai:{suggestedSubjects:["Artificial Intelligence","Machine Learning"],confidence:0.92}},
+  {id:2,title:"Molecular Biology of the Cell",author:"Bruce Alberts",type:"Book",category:"Medicine",language:"English",year:2023,status:"Cataloged",availability:"Borrowed",source:"Manual",subjects:["Cell Biology","Molecular Biology"],isbn:"978-0871345678",publisher:"W.W. Norton",description:"Seventh edition of the classic textbook on cell biology.",files:[{name:"molecular_bio_ch1.pdf",size:"2.1 MB",type:"pdf"}],history:[{action:"Record created",date:"2024-10-01 08:00"},{action:"Cataloged",date:"2024-10-02 10:15"}],ai:{suggestedSubjects:["Biochemistry","Life Sciences"],confidence:0.88}},
+  {id:3,title:"Climate Change and Global Warming",author:"Michael E. Mann",type:"Research",category:"Science",language:"English",year:2024,status:"Cataloged",availability:"Available",source:"Imported",subjects:["Climate Science","Environmental Studies"],isbn:"",publisher:"Nature Publishing",description:"Latest research on climate change patterns and global temperature anomalies.",files:[{name:"climate_data.xlsx",size:"8.5 MB",type:"pdf"}],history:[{action:"Imported via API",date:"2024-11-20 16:00"},{action:"Cataloged",date:"2024-11-21 09:30"}],ai:{suggestedSubjects:["Atmospheric Science","Ecology"],confidence:0.95}},
+  {id:4,title:"Les Misérables",author:"Victor Hugo",type:"Book",category:"Humanities",language:"French",year:1862,status:"Cataloged",availability:"Available",source:"Manual",subjects:["French Literature","Classic Fiction"],isbn:"978-0987654321",publisher:"Librairie Hachette",description:"Epic novel set in post-revolutionary France.",files:[{name:"les_miserables_cover.jpg",size:"3.1 MB",type:"img"}],history:[{action:"Record created",date:"2024-09-10 11:00"},{action:"Cataloged",date:"2024-09-12 15:30"}],ai:{suggestedSubjects:["19th Century Literature","Romance"],confidence:0.80}},
+  {id:5,title:"Quantum Computing for Everyone",author:"Chris Bernhardt",type:"Book",category:"Technology",language:"English",year:2023,status:"Cataloged",availability:"Borrowed",source:"Manual",subjects:["Quantum Computing","Physics"],isbn:"978-0543216789",publisher:"Harvard University Press",description:"An accessible introduction to quantum computing principles.",files:[{name:"quantum_intro.pdf",size:"5.3 MB",type:"pdf"}],history:[{action:"Record created",date:"2024-08-15 10:00"},{action:"Cataloged",date:"2024-08-16 14:00"}],ai:{suggestedSubjects:["Computer Science","Mathematics"],confidence:0.91}},
+  {id:6,title:"Advanced Structural Engineering",author:"Dr. Sarah Chen",type:"Research",category:"Engineering",language:"English",year:2024,status:"Uncataloged",availability:"Available",source:"AI",subjects:[],isbn:"",publisher:"",description:"Research paper on advanced structural analysis methods for high-rise buildings.",files:[],history:[{action:"Record created by AI import",date:"2024-11-22 08:00"}],ai:{suggestedSubjects:["Structural Engineering","Civil Engineering","Seismic Design"],confidence:0.87}},
+  {id:7,title:"Introduction to Cognitive Psychology",author:"E. Bruce Goldstein",type:"Book",category:"Social Sciences",language:"English",year:2023,status:"Cataloged",availability:"Available",source:"Manual",subjects:["Psychology","Cognitive Science"],isbn:"978-1305216789",publisher:"Cengage Learning",description:"Comprehensive textbook on cognitive psychology principles.",files:[{name:"cognitive_psy_cover.jpg",size:"2.0 MB",type:"img"}],history:[{action:"Record created",date:"2024-07-20 09:00"},{action:"Cataloged",date:"2024-07-22 11:00"}],ai:{suggestedSubjects:["Neuroscience","Behavioral Science"],confidence:0.85}},
+  {id:8,title:"Machine Learning in Healthcare",author:"Dr. James Zhang",type:"Article",category:"Medicine",language:"English",year:2024,status:"Uncataloged",availability:"Available",source:"Imported",subjects:[],isbn:"",publisher:"IEEE",description:"Review article on applications of machine learning in healthcare diagnostics.",files:[],history:[{action:"Imported from IEEE database",date:"2024-11-23 14:30"}],ai:{suggestedSubjects:["Health Informatics","AI in Medicine","Diagnostics"],confidence:0.93}},
+  {id:9,title:"The Art of War",author:"Sun Tzu",type:"Book",category:"Humanities",language:"Chinese",year:-500,status:"Cataloged",availability:"Available",source:"Manual",subjects:["Military Strategy","Philosophy","Ancient Texts"],isbn:"978-0000000001",publisher:"Classical Press",description:"Ancient Chinese military treatise on strategy.",files:[{name:"art_of_war.pdf",size:"1.5 MB",type:"pdf"}],history:[{action:"Record created",date:"2024-06-01 10:00"},{action:"Cataloged",date:"2024-06-02 09:00"}],ai:{suggestedSubjects:["Strategy","Leadership"],confidence:0.78}},
+  {id:10,title:"Renaissance Art and Architecture",author:"Helen Gardner",type:"Book",category:"Arts",language:"English",year:2022,status:"Cataloged",availability:"Borrowed",source:"Manual",subjects:["Art History","Renaissance","Architecture"],isbn:"978-0069345678",publisher:"Oxford University Press",description:"Survey of Renaissance art and architectural developments in Europe.",files:[{name:"renaissance_art_cover.jpg",size:"6.7 MB",type:"img"}],history:[{action:"Record created",date:"2024-05-15 13:00"},{action:"Cataloged",date:"2024-05-17 10:30"}],ai:{suggestedSubjects:["Italian Renaissance","Visual Arts"],confidence:0.90}},
+  {id:11,title:"Data Structures and Algorithms",author:"Thomas H. Cormen",type:"Book",category:"Technology",language:"English",year:2023,status:"Cataloged",availability:"Available",source:"Manual",subjects:["Computer Science","Algorithms"],isbn:"978-0262045678",publisher:"MIT Press",description:"Comprehensive reference on data structures and algorithm design.",files:[{name:"dsa_chapters.pdf",size:"12.3 MB",type:"pdf"}],history:[{action:"Record created",date:"2024-04-10 08:30"},{action:"Cataloged",date:"2024-04-12 14:00"}],ai:{suggestedSubjects:["Software Engineering","Programming"],confidence:0.96}},
+  {id:12,title:"Spanish Literature of the Golden Age",author:"Carlos Fuentes",type:"Article",category:"Humanities",language:"Spanish",year:2024,status:"Draft",availability:"Available",source:"Manual",subjects:["Spanish Literature","Golden Age"],isbn:"",publisher:"Revista de Filología",description:"Analysis of major works from Spain's Golden Age literary period.",files:[],history:[{action:"Draft created",date:"2024-11-24 16:00"}],ai:{suggestedSubjects:["Iberian Studies","Classical Spanish"],confidence:0.82}},
+  {id:13,title:"Genomic Data Analysis with Python",author:"Dr. Emily Liu",type:"Course",category:"Science",language:"English",year:2024,status:"Uncataloged",availability:"Available",source:"AI",subjects:[],isbn:"",publisher:"Lumina Academy",description:"Online course covering genomic data analysis techniques using Python.",files:[{name:"course_outline.pdf",size:"0.8 MB",type:"pdf"}],history:[{action:"Record created by AI",date:"2024-11-25 10:00"}],ai:{suggestedSubjects:["Bioinformatics","Python Programming","Genomics"],confidence:0.89}},
+  {id:14,title:"Introduction to Quantum Mechanics",author:"David J. Griffiths",type:"Book",category:"Science",language:"English",year:2023,status:"Cataloged",availability:"Borrowed",source:"Manual",subjects:["Physics","Quantum Mechanics"],isbn:"978-1107045678",publisher:"Cambridge University Press",description:"Standard undergraduate textbook on quantum mechanics.",files:[{name:"qm_problems.pdf",size:"3.2 MB",type:"pdf"}],history:[{action:"Record created",date:"2024-03-20 11:00"},{action:"Cataloged",date:"2024-03-22 09:15"}],ai:{suggestedSubjects:["Theoretical Physics","Mathematical Physics"],confidence:0.94}},
+  {id:15,title:"Social Networks and Digital Media",author:"Dr. Amanda Foster",type:"Research",category:"Social Sciences",language:"English",year:2024,status:"Uncataloged",availability:"Available",source:"Imported",subjects:[],isbn:"",publisher:"Sage Publications",description:"Research on the impact of digital media on social network dynamics.",files:[],history:[{action:"Imported",date:"2024-11-26 12:00"}],ai:{suggestedSubjects:["Digital Sociology","Media Studies","Network Analysis"],confidence:0.86}},
+  {id:16,title:"German Philosophy: Kant to Nietzsche",author:"Roger Scruton",type:"Book",category:"Humanities",language:"German",year:2022,status:"Cataloged",availability:"Available",source:"Manual",subjects:["German Philosophy","Kant","Nietzsche"],isbn:"978-0141345678",publisher:"Macmillan",description:"Survey of major German philosophical thinkers.",files:[{name:"german_philosophy.pdf",size:"4.5 MB",type:"pdf"}],history:[{action:"Record created",date:"2024-02-14 09:30"},{action:"Cataloged",date:"2024-02-16 14:00"}],ai:{suggestedSubjects:["Continental Philosophy","Ethics"],confidence:0.88}},
+  {id:17,title:"AI Ethics and Governance",author:"Dr. Kwame Appiah",type:"Article",category:"Technology",language:"English",year:2024,status:"Draft",availability:"Available",source:"Manual",subjects:["AI Ethics","Technology Policy"],isbn:"",publisher:"Nature Machine Intelligence",description:"Framework for ethical AI development and governance.",files:[],history:[{action:"Draft created",date:"2024-11-27 15:00"}],ai:{suggestedSubjects:["Ethics","Policy","Governance"],confidence:0.84}},
+  {id:18,title:"Advanced Organic Chemistry",author:"Francis A. Carey",type:"Book",category:"Science",language:"English",year:2023,status:"Cataloged",availability:"Available",source:"Manual",subjects:["Organic Chemistry","Biochemistry"],isbn:"978-0073405678",publisher:"McGraw-Hill",description:"Advanced organic chemistry for graduate students.",files:[{name:"organic_chem_ch1.pdf",size:"2.8 MB",type:"pdf"}],history:[{action:"Record created",date:"2024-01-20 10:00"},{action:"Cataloged",date:"2024-01-22 13:00"}],ai:{suggestedSubjects:["Chemistry","Laboratory Methods"],confidence:0.91}},
+  {id:19,title:"Japanese Contemporary Art",author:"Dr. Yuki Tanaka",type:"Research",category:"Arts",language:"Japanese",year:2024,status:"Uncataloged",availability:"Available",source:"AI",subjects:[],isbn:"",publisher:"Tokyo Arts Review",description:"Study of contemporary art movements in post-war Japan.",files:[],history:[{action:"AI import",date:"2024-11-28 09:00"}],ai:{suggestedSubjects:["Contemporary Art","Japanese Culture","Visual Arts"],confidence:0.83}},
+  {id:20,title:"Network Security Fundamentals",author:"Charles J. Brooks",type:"Course",category:"Technology",language:"English",year:2024,status:"Cataloged",availability:"Available",source:"Manual",subjects:["Cybersecurity","Networking"],isbn:"",publisher:"Lumina Academy",description:"Online course on network security principles and practices.",files:[{name:"security_labs.zip",size:"45.2 MB",type:"pdf"}],history:[{action:"Record created",date:"2024-10-05 11:00"},{action:"Cataloged",date:"2024-10-07 09:30"}],ai:{suggestedSubjects:["Information Security","IT"],confidence:0.95}},
+  {id:21,title:"Public Health in Developing Nations",author:"Dr. Margaret Chan",type:"Article",category:"Medicine",language:"English",year:2024,status:"Uncataloged",availability:"Available",source:"Imported",subjects:[],isbn:"",publisher:"The Lancet",description:"Analysis of public health challenges and solutions in developing countries.",files:[],history:[{action:"Imported from The Lancet",date:"2024-11-29 10:30"}],ai:{suggestedSubjects:["Global Health","Epidemiology","Healthcare"],confidence:0.90}},
+  {id:22,title:"French Impressionism: A Visual History",author:"John Rewald",type:"Book",category:"Arts",language:"French",year:2021,status:"Cataloged",availability:"Borrowed",source:"Manual",subjects:["Impressionism","Art History","French Art"],isbn:"978-0300345678",publisher:"Yale University Press",description:"Definitive history of French Impressionist painting.",files:[{name:"impressionism_gallery.pdf",size:"15.6 MB",type:"pdf"}],history:[{action:"Record created",date:"2024-01-10 14:00"},{action:"Cataloged",date:"2024-01-12 10:00"}],ai:{suggestedSubjects:["Painting","19th Century Art"],confidence:0.92}},
+  {id:23,title:"Statistical Methods for Social Research",author:"Alan Agresti",type:"Book",category:"Social Sciences",language:"English",year:2023,status:"Cataloged",availability:"Available",source:"Manual",subjects:["Statistics","Social Research","Data Analysis"],isbn:"978-0133456789",publisher:"Pearson",description:"Comprehensive guide to statistical methods in social science research.",files:[{name:"stats_methods.pdf",size:"6.1 MB",type:"pdf"}],history:[{action:"Record created",date:"2024-06-20 09:00"},{action:"Cataloged",date:"2024-06-22 11:30"}],ai:{suggestedSubjects:["Quantitative Methods","Research Design"],confidence:0.93}},
+  {id:24,title:"Blockchain Technology and Applications",author:"Dr. Andreas Antonopoulos",type:"Book",category:"Technology",language:"English",year:2024,status:"Uncataloged",availability:"Available",source:"AI",subjects:[],isbn:"",publisher:"O'Reilly Media",description:"Comprehensive overview of blockchain technology and its real-world applications.",files:[],history:[{action:"AI import",date:"2024-11-30 08:00"}],ai:{suggestedSubjects:["Cryptocurrency","Distributed Systems","FinTech"],confidence:0.88}}
+];
+
+function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+function nowStr() { var d = new Date(); return d.toISOString().slice(0, 16).replace('T', ' '); }
+function formatDate(d) { if (!d) return '—'; try { var dt = new Date(d); return dt.toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'}); } catch(e) { return d; } }
+
+function getTypeTag(type) {
+  var colors = {Book:'purple',Article:'blue',Research:'green',Journal:'orange',Course:'red'};
+  var c = colors[type] || 'text-secondary';
+  return '<span class="type-tag" style="color:var(--' + c + ')">' + type + '</span>';
+}
+function getStatusBadge(s) { var m = {Cataloged:'badge-green',Uncataloged:'badge-yellow',Draft:'badge-gray'}; return '<span class="badge ' + (m[s]||'badge-gray') + '">' + s + '</span>'; }
+function getAvailBadge(a) { return a === 'Available' ? '<span class="badge badge-green">Available</span>' : '<span class="badge badge-red">Borrowed</span>'; }
+function getSourceBadge(s) { var m = {Manual:'badge-blue',Imported:'badge-purple',AI:'badge-gray'}; return '<span class="badge ' + (m[s]||'badge-gray') + '">' + s + '</span>'; }
+
+function loadFromStorage() {
+  try {
+    var saved = localStorage.getItem('lumina_records');
+    if (saved) records = JSON.parse(saved);
+    var savedNotifs = localStorage.getItem('lumina_notifications');
+    if (savedNotifs) notifications = JSON.parse(savedNotifs);
+  } catch(e) {}
+}
+
+function saveToStorage() {
+  localStorage.setItem('lumina_records', JSON.stringify(records));
+  localStorage.setItem('lumina_notifications', JSON.stringify(notifications));
+}
+
+function updateBadges() {
+  document.getElementById('collectionBadge').textContent = records.length;
+  document.getElementById('uncatalogedBadge').textContent = records.filter(function(r){return r.status==='Uncataloged'}).length;
+}
+
+function navigateTo(page) {
+  var navItems = document.querySelectorAll('.nav-item');
+  for (var i = 0; i < navItems.length; i++) navItems[i].classList.remove('active');
+  var activeNav = document.querySelector('[data-page="' + page + '"]');
+  if (activeNav) activeNav.classList.add('active');
+
+  var pages = document.querySelectorAll('.page');
+  for (var j = 0; j < pages.length; j++) pages[j].classList.remove('active');
+  var targetPage = document.getElementById('page-' + page);
+  if (targetPage) targetPage.classList.add('active');
+
+  var titles = {dashboard:'Dashboard',collection:'Collection Management',cataloging:'Cataloging & Metadata','marc-bf':'MARC21 & BIBFRAME'};
+  document.getElementById('pageTitle').textContent = titles[page] || '';
+
+  if (page === 'dashboard') renderDashboard();
+  if (page === 'collection') renderCollection();
+  if (page === 'cataloging') renderCatalogingPage();
+}
+
+function renderDashboard() {
+  var total = records.length;
+  var cataloged = records.filter(function(r){return r.status==='Cataloged'}).length;
+  var uncataloged = records.filter(function(r){return r.status==='Uncataloged'}).length;
+  var now = Date.now();
+  var recent = records.filter(function(r) {
+    var d = new Date(r.history[0] ? r.history[0].date : 0);
+    return d > new Date(now - 30*24*60*60*1000);
+  }).length;
+
+  document.getElementById('statsGrid').innerHTML =
+    '<div class="stat-card"><div class="stat-card-header"><div class="stat-card-icon purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div><span class="stat-card-badge up">+' + recent + '</span></div><div class="stat-value">' + total + '</div><div class="stat-label">Total Records</div></div>' +
+    '<div class="stat-card"><div class="stat-card-header"><div class="stat-card-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div></div><div class="stat-value">' + cataloged + '</div><div class="stat-label">Cataloged Records</div></div>' +
+    '<div class="stat-card"><div class="stat-card-header"><div class="stat-card-icon orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div></div><div class="stat-value">' + uncataloged + '</div><div class="stat-label">Uncataloged Records</div></div>' +
+    '<div class="stat-card"><div class="stat-card-header"><div class="stat-card-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></div><div class="stat-value">' + recent + '</div><div class="stat-label">Recently Added (30d)</div></div>';
+
+  var sorted = records.slice().sort(function(a,b) {
+    var da = new Date(a.history[0] ? a.history[0].date : 0);
+    var db = new Date(b.history[0] ? b.history[0].date : 0);
+    return db - da;
+  }).slice(0, 5);
+
+  var html = '';
+  for (var k = 0; k < sorted.length; k++) {
+    var r = sorted[k];
+    html += '<tr><td><span class="title-text" data-view="' + r.id + '">' + esc(r.title) + '</span></td><td>' + esc(r.author) + '</td><td>' + getTypeTag(r.type) + '</td><td>' + getStatusBadge(r.status) + '</td><td style="font-size:12px;color:var(--text-muted)">' + formatDate(r.history[0] ? r.history[0].date : '') + '</td></tr>';
+  }
+  document.getElementById('recentTableBody').innerHTML = html;
+}
+
+function getFilteredRecords() {
+  var data = records.slice();
+  var search = document.getElementById('collectionSearch').value.toLowerCase();
+  var status = document.getElementById('filterStatus').value;
+  var type = document.getElementById('filterType').value;
+  var category = document.getElementById('filterCategory').value;
+  var language = document.getElementById('filterLanguage').value;
+
+  if (search) {
+    data = data.filter(function(r) {
+      return r.title.toLowerCase().indexOf(search) !== -1 ||
+             r.author.toLowerCase().indexOf(search) !== -1 ||
+             r.category.toLowerCase().indexOf(search) !== -1 ||
+             r.subjects.some(function(s) { return s.toLowerCase().indexOf(search) !== -1; });
+    });
+  }
+  if (status) data = data.filter(function(r) { return r.status === status; });
+  if (type) data = data.filter(function(r) { return r.type === type; });
+  if (category) data = data.filter(function(r) { return r.category === category; });
+  if (language) data = data.filter(function(r) { return r.language === language; });
+
+  data.sort(function(a, b) {
+    var va = a[sortField], vb = b[sortField];
+    if (sortField === 'year') { va = Number(va) || 0; vb = Number(vb) || 0; }
+    if (sortField === 'updated') { va = a.history[a.history.length-1] ? a.history[a.history.length-1].date : ''; vb = b.history[b.history.length-1] ? b.history[b.history.length-1].date : ''; }
+    if (typeof va === 'string') { va = va.toLowerCase(); vb = vb.toLowerCase(); }
+    if (va < vb) return sortDir === 'asc' ? -1 : 1;
+    if (va > vb) return sortDir === 'asc' ? 1 : -1;
+    return 0;
+  });
+
+  filteredRecords = data;
+  return data;
+}
+
+function applyFilters() {
+  var data = getFilteredRecords();
+  var totalPages = Math.ceil(data.length / perPage);
+  if (currentPage > totalPages) currentPage = Math.max(1, totalPages);
+  if (totalPages === 0) currentPage = 1;
+  var start = (currentPage - 1) * perPage;
+  var pageData = data.slice(start, start + perPage);
+
+  document.getElementById('recordCount').textContent = data.length + ' record' + (data.length !== 1 ? 's' : '');
+
+  var tbody = document.getElementById('collectionTableBody');
+  if (pageData.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="12"><div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><h4>No records found</h4><p>Try adjusting your search or filters</p></div></td></tr>';
+  } else {
+    var rows = '';
+    for (var i = 0; i < pageData.length; i++) {
+      var r = pageData[i];
+      var yearDisplay = r.year > 0 ? r.year : Math.abs(r.year) + ' BC';
+      var updatedDate = formatDate(r.history[r.history.length-1] ? r.history[r.history.length-1].date : '');
+      var catalogBtn = r.status !== 'Cataloged' ? '<button class="row-action-btn data-catalog" data-id="' + r.id + '" title="Catalog" style="color:var(--purple-600)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></button>' : '';
+      rows += '<tr>' +
+        '<td><input type="checkbox" class="custom-cb row-cb" data-id="' + r.id + '"' + (selectedIds.has(r.id) ? ' checked' : '') + '></td>' +
+        '<td><span class="title-text data-view" data-id="' + r.id + '">' + esc(r.title) + '</span></td>' +
+        '<td>' + esc(r.author) + '</td>' +
+        '<td>' + getTypeTag(r.type) + '</td>' +
+        '<td><span style="font-size:12px">' + esc(r.category) + '</span></td>' +
+        '<td><span style="font-size:12px">' + esc(r.language) + '</span></td>' +
+        '<td style="font-size:12px">' + yearDisplay + '</td>' +
+        '<td>' + getStatusBadge(r.status) + '</td>' +
+        '<td>' + getAvailBadge(r.availability) + '</td>' +
+        '<td>' + getSourceBadge(r.source) + '</td>' +
+        '<td style="font-size:12px;color:var(--text-muted)">' + updatedDate + '</td>' +
+        '<td><div class="row-actions">' +
+          '<button class="row-action-btn data-view" data-id="' + r.id + '" title="View"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>' +
+          '<button class="row-action-btn data-edit" data-id="' + r.id + '" title="Edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>' +
+          catalogBtn +
+          '<button class="row-action-btn data-dup" data-id="' + r.id + '" title="Duplicate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>' +
+          '<button class="row-action-btn danger data-del" data-id="' + r.id + '" title="Delete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>' +
+        '</div></td></tr>';
+    }
+    tbody.innerHTML = rows;
+  }
+
+  renderPagination(data.length);
+  updateBulkBar();
+}
+
+function renderPagination(total) {
+  var totalPages = Math.ceil(total / perPage);
+  if (totalPages === 0) totalPages = 1;
+  var start = (currentPage - 1) * perPage + 1;
+  var end = Math.min(currentPage * perPage, total);
+  var info = total ? 'Showing ' + start + '\u2013' + end + ' of ' + total + ' records' : 'No records';
+  var html = '<div class="pagination-info">' + info + '</div><div class="pagination-btns">';
+  html += '<button class="page-btn" ' + (currentPage <= 1 ? 'disabled' : '') + ' data-page="' + (currentPage - 1) + '">‹</button>';
+  for (var i = 1; i <= totalPages; i++) {
+    if (totalPages <= 7 || i === 1 || i === totalPages || Math.abs(i - currentPage) <= 1) {
+      html += '<button class="page-btn' + (i === currentPage ? ' active' : '') + '" data-page="' + i + '">' + i + '</button>';
+    } else if (Math.abs(i - currentPage) === 2) {
+      html += '<button class="page-btn" disabled>…</button>';
+    }
+  }
+  html += '<button class="page-btn" ' + (currentPage >= totalPages ? 'disabled' : '') + ' data-page="' + (currentPage + 1) + '">›</button>';
+  html += '</div>';
+  document.getElementById('pagination').innerHTML = html;
+}
+
+function goPage(p) {
+  currentPage = p;
+  applyFilters();
+  document.querySelector('.table-wrapper').scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+
+function sortTable(field) {
+  if (sortField === field) { sortDir = sortDir === 'asc' ? 'desc' : 'asc'; }
+  else { sortField = field; sortDir = 'asc'; }
+  applyFilters();
+}
+
+function toggleFilterPanel() {
+  document.getElementById('filterPanel').classList.toggle('show');
+  document.getElementById('filterToggle').classList.toggle('active');
+}
+
+function clearFilters() {
+  document.getElementById('filterStatus').value = '';
+  document.getElementById('filterType').value = '';
+  document.getElementById('filterCategory').value = '';
+  document.getElementById('filterLanguage').value = '';
+  document.getElementById('collectionSearch').value = '';
+  currentPage = 1;
+  applyFilters();
+}
+
+function toggleSelect(id) {
+  if (selectedIds.has(id)) selectedIds.delete(id);
+  else selectedIds.add(id);
+  updateBulkBar();
+  applyFilters();
+}
+
+function toggleSelectAll() {
+  var checked = document.getElementById('selectAll').checked;
+  var data = getFilteredRecords();
+  var start = (currentPage - 1) * perPage;
+  var pageData = data.slice(start, start + perPage);
+  for (var i = 0; i < pageData.length; i++) {
+    if (checked) selectedIds.add(pageData[i].id);
+    else selectedIds.delete(pageData[i].id);
+  }
+  updateBulkBar();
+  applyFilters();
+}
+
+function clearSelection() { selectedIds.clear(); updateBulkBar(); applyFilters(); }
+
+function updateBulkBar() {
+  var bar = document.getElementById('bulkBar');
+  if (selectedIds.size > 0) {
+    bar.classList.add('show');
+    document.getElementById('bulkCount').textContent = selectedIds.size + ' selected';
+  } else {
+    bar.classList.remove('show');
+  }
+}
+
+function openBulkModal(type) {
+  bulkActionType = type;
+  var body = document.getElementById('bulkModalBody');
+  if (type === 'delete') {
+    document.getElementById('bulkModalTitle').textContent = 'Delete Selected Records';
+    body.innerHTML = '<p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px">Are you sure you want to delete <strong>' + selectedIds.size + '</strong> records? This cannot be undone.</p>';
+  } else if (type === 'categorize') {
+    document.getElementById('bulkModalTitle').textContent = 'Bulk Categorize';
+    body.innerHTML = '<div class="form-group"><label class="form-label">Assign Category</label><select class="form-select" id="bulkCategory"><option value="Science">Science</option><option value="Humanities">Humanities</option><option value="Technology">Technology</option><option value="Medicine">Medicine</option><option value="Engineering">Engineering</option><option value="Arts">Arts</option><option value="Social Sciences">Social Sciences</option></select></div>';
+  } else if (type === 'status') {
+    document.getElementById('bulkModalTitle').textContent = 'Bulk Assign Status';
+    body.innerHTML = '<div class="form-group"><label class="form-label">Assign Status</label><select class="form-select" id="bulkStatus"><option value="Cataloged">Cataloged</option><option value="Uncataloged">Uncataloged</option><option value="Draft">Draft</option></select></div>';
+  }
+  document.getElementById('bulkModal').classList.add('show');
+}
+
+function confirmBulkAction() {
+  if (bulkActionType === 'delete') {
+    records = records.filter(function(r) { return !selectedIds.has(r.id); });
+    showToast(selectedIds.size + ' records deleted', 'success');
+    addNotification('warning', selectedIds.size + ' records deleted from collection');
+  } else if (bulkActionType === 'categorize') {
+    var cat = document.getElementById('bulkCategory').value;
+    records.forEach(function(r) { if (selectedIds.has(r.id)) r.category = cat; });
+    showToast(selectedIds.size + ' records categorized', 'success');
+    addNotification('success', selectedIds.size + ' records bulk-categorized');
+  } else if (bulkActionType === 'status') {
+    var st = document.getElementById('bulkStatus').value;
+    records.forEach(function(r) {
+      if (selectedIds.has(r.id)) {
+        r.status = st;
+        r.history.push({action: 'Status changed to ' + st, date: nowStr()});
+      }
+    });
+    showToast(selectedIds.size + ' records updated to "' + st + '"', 'success');
+    addNotification('success', selectedIds.size + ' records status updated');
+  }
+  selectedIds.clear();
+  document.getElementById('bulkModal').classList.remove('show');
+  saveToStorage();
+  renderAll();
+}
+
+function closeBulkModal() { document.getElementById('bulkModal').classList.remove('show'); }
+
+function viewRecord(id) {
+  var r = records.find(function(x) { return x.id === id; });
+  if (!r) return;
+  viewingRecord = r;
+  document.getElementById('detailPanelTitle').textContent = r.title;
+  renderDetailTab('metadata', r);
+  renderDetailTab('files', r);
+  renderDetailTab('history', r);
+  renderDetailTab('ai', r);
+  document.getElementById('detailOverlay').classList.add('show');
+  document.getElementById('detailPanel').classList.add('open');
+}
+
+function closeDetailPanel() {
+  document.getElementById('detailOverlay').classList.remove('show');
+  document.getElementById('detailPanel').classList.remove('open');
+  viewingRecord = null;
+}
+
+function switchDetailTab(tab) {
+  var tabs = document.querySelectorAll('.detail-tab');
+  for (var i = 0; i < tabs.length; i++) {
+    tabs[i].classList.remove('active');
+    if (tabs[i].getAttribute('data-tab') === tab) tabs[i].classList.add('active');
+  }
+  var contents = document.querySelectorAll('.detail-tab-content');
+  for (var j = 0; j < contents.length; j++) contents[j].classList.remove('active');
+  document.getElementById('detailTab' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add('active');
+}
+
+function renderDetailTab(tab, r) {
+  if (tab === 'metadata') {
+    var html = '<div class="detail-meta-group"><h4>Bibliographic Information</h4>';
+    html += '<div class="detail-meta-row"><span class="detail-meta-label">Title</span><span class="detail-meta-value">' + esc(r.title) + '</span></div>';
+    html += '<div class="detail-meta-row"><span class="detail-meta-label">Author(s)</span><span class="detail-meta-value">' + esc(r.author) + '</span></div>';
+    html += '<div class="detail-meta-row"><span class="detail-meta-label">Resource Type</span><span class="detail-meta-value">' + getTypeTag(r.type) + '</span></div>';
+    html += '<div class="detail-meta-row"><span class="detail-meta-label">Category</span><span class="detail-meta-value">' + esc(r.category) + '</span></div>';
+    html += '<div class="detail-meta-row"><span class="detail-meta-label">Language</span><span class="detail-meta-value">' + esc(r.language) + '</span></div>';
+    var yearDisp = r.year > 0 ? r.year : Math.abs(r.year) + ' BC';
+    html += '<div class="detail-meta-row"><span class="detail-meta-label">Publication Year</span><span class="detail-meta-value">' + yearDisp + '</span></div>';
+    if (r.isbn) html += '<div class="detail-meta-row"><span class="detail-meta-label">ISBN/ISSN</span><span class="detail-meta-value">' + esc(r.isbn) + '</span></div>';
+    if (r.publisher) html += '<div class="detail-meta-row"><span class="detail-meta-label">Publisher</span><span class="detail-meta-value">' + esc(r.publisher) + '</span></div>';
+    html += '</div>';
+    html += '<div class="detail-meta-group"><h4>Status</h4>';
+    html += '<div class="detail-meta-row"><span class="detail-meta-label">Cataloging Status</span><span class="detail-meta-value">' + getStatusBadge(r.status) + '</span></div>';
+    html += '<div class="detail-meta-row"><span class="detail-meta-label">Availability</span><span class="detail-meta-value">' + getAvailBadge(r.availability) + '</span></div>';
+    html += '<div class="detail-meta-row"><span class="detail-meta-label">Source</span><span class="detail-meta-value">' + getSourceBadge(r.source) + '</span></div>';
+    html += '</div>';
+    html += '<div class="detail-meta-group"><h4>Subjects / Tags</h4><div style="display:flex;flex-wrap:wrap;gap:6px">';
+    if (r.subjects.length) {
+      for (var s = 0; s < r.subjects.length; s++) html += '<span class="badge badge-purple">' + esc(r.subjects[s]) + '</span>';
+    } else {
+      html += '<span style="font-size:12px;color:var(--text-muted)">No subjects assigned</span>';
+    }
+    html += '</div></div>';
+    if (r.description) html += '<div class="detail-meta-group"><h4>Description</h4><p style="font-size:13px;color:var(--text-secondary);line-height:1.6">' + esc(r.description) + '</p></div>';
+    document.getElementById('detailTabMetadata').innerHTML = html;
+  } else if (tab === 'files') {
+    if (r.files && r.files.length) {
+      var fhtml = '';
+      for (var fi = 0; fi < r.files.length; fi++) {
+        var f = r.files[fi];
+        fhtml += '<div class="detail-file"><div class="detail-file-icon ' + f.type + '">' + f.type.toUpperCase() + '</div><div class="detail-file-info"><div class="detail-file-name">' + esc(f.name) + '</div><div class="detail-file-size">' + f.size + '</div></div><button class="btn btn-sm btn-ghost">Preview</button></div>';
+      }
+      document.getElementById('detailTabFiles').innerHTML = fhtml;
+    } else {
+      document.getElementById('detailTabFiles').innerHTML = '<div class="empty-state"><p>No files attached to this record</p></div>';
+    }
+  } else if (tab === 'history') {
+    if (r.history.length) {
+      var hhtml = '';
+      var revHistory = r.history.slice().reverse();
+      for (var hi = 0; hi < revHistory.length; hi++) {
+        var h = revHistory[hi];
+        hhtml += '<div class="detail-history-item"><div class="detail-history-text">' + esc(h.action) + '</div><div class="detail-history-time">' + formatDate(h.date) + '</div></div>';
+      }
+      document.getElementById('detailTabHistory').innerHTML = hhtml;
+    } else {
+      document.getElementById('detailTabHistory').innerHTML = '<div class="empty-state"><p>No history available</p></div>';
+    }
+  } else if (tab === 'ai') {
+    var ai = r.ai || {};
+    if (ai.suggestedSubjects && ai.suggestedSubjects.length) {
+      var ahtml = '';
+      ahtml += '<div class="ai-suggestion"><div class="ai-suggestion-label">Suggested Subjects</div><div class="ai-suggestion-text">';
+      for (var ai = 0; ai < ai.suggestedSubjects.length; ai++) {
+        ahtml += '<span class="badge badge-purple" style="margin:2px">' + esc(ai.suggestedSubjects[ai]) + '</span>';
+      }
+      ahtml += '</div><button class="ai-apply-btn" data-aiid="' + r.id + '">✓ Apply All</button></div>';
+      ahtml += '<div class="ai-suggestion"><div class="ai-suggestion-label">Confidence Score</div><div class="ai-suggestion-text">' + (ai.confidence * 100).toFixed(0) + '% \u2014 AI is ' + (ai.confidence > 0.9 ? 'very' : ai.confidence > 0.8 ? 'moderately' : 'somewhat') + ' confident in these suggestions.</div></div>';
+      ahtml += '<div class="ai-suggestion"><div class="ai-suggestion-label">Recommended Action</div><div class="ai-suggestion-text">' + (r.status !== 'Cataloged' ? 'This record would benefit from cataloging. AI has identified relevant subjects that can be applied automatically.' : 'Record is already cataloged. Review subjects for completeness.') + '</div></div>';
+      document.getElementById('detailTabAi').innerHTML = ahtml;
+    } else {
+      document.getElementById('detailTabAi').innerHTML = '<div class="empty-state"><p>AI suggestions not yet generated. Run AI processing from the Cataloging page.</p></div>';
+    }
+  }
+}
+
+function applyAiSubjects(id) {
+  var r = records.find(function(x) { return x.id === id; });
+  if (!r || !r.ai) return;
+  for (var i = 0; i < r.ai.suggestedSubjects.length; i++) {
+    var s = r.ai.suggestedSubjects[i];
+    if (r.subjects.indexOf(s) === -1) r.subjects.push(s);
+  }
+  r.history.push({action: 'AI subjects applied', date: nowStr()});
+  saveToStorage();
+  renderDetailTab('metadata', r);
+  renderDetailTab('ai', r);
+  renderAll();
+  showToast('AI subjects applied', 'success');
+}
+
+function editRecord(id) {
+  var r = records.find(function(x) { return x.id === id; });
+  if (!r) return;
+  editingId = id;
+  document.getElementById('resourceModalTitle').textContent = 'Edit Resource';
+  document.getElementById('resTitle').value = r.title;
+  document.getElementById('resAuthor').value = r.author;
+  document.getElementById('resType').value = r.type;
+  document.getElementById('resCategory').value = r.category;
+  document.getElementById('resLanguage').value = r.language;
+  document.getElementById('resYear').value = r.year > 0 ? r.year : '';
+  document.getElementById('resStatus').value = r.status;
+  document.getElementById('resAvailability').value = r.availability;
+  document.getElementById('resSubjects').value = r.subjects.join(', ');
+  document.getElementById('resIsbn').value = r.isbn || '';
+  document.getElementById('resPublisher').value = r.publisher || '';
+  document.getElementById('resDescription').value = r.description || '';
+  document.getElementById('resourceModal').classList.add('show');
+}
+
+function openAddResourceModal() {
+  editingId = null;
+  document.getElementById('resourceModalTitle').textContent = 'Add New Resource';
+  document.getElementById('resTitle').value = '';
+  document.getElementById('resAuthor').value = '';
+  document.getElementById('resYear').value = '';
+  document.getElementById('resSubjects').value = '';
+  document.getElementById('resIsbn').value = '';
+  document.getElementById('resPublisher').value = '';
+  document.getElementById('resDescription').value = '';
+  document.getElementById('resType').value = 'Book';
+  document.getElementById('resCategory').value = 'Science';
+  document.getElementById('resLanguage').value = 'English';
+  document.getElementById('resStatus').value = 'Uncataloged';
+  document.getElementById('resAvailability').value = 'Available';
+  document.getElementById('resourceModal').classList.add('show');
+}
+
+function closeResourceModal() { document.getElementById('resourceModal').classList.remove('show'); editingId = null; }
+
+function saveResource() {
+  var title = document.getElementById('resTitle').value.trim();
+  var author = document.getElementById('resAuthor').value.trim();
+  if (!title || !author) { showToast('Title and Author are required', 'error'); return; }
+
+  var data = {
+    title: title, author: author,
+    type: document.getElementById('resType').value,
+    category: document.getElementById('resCategory').value,
+    language: document.getElementById('resLanguage').value,
+    year: parseInt(document.getElementById('resYear').value) || 2024,
+    status: document.getElementById('resStatus').value,
+    availability: document.getElementById('resAvailability').value,
+    source: 'Manual',
+    subjects: document.getElementById('resSubjects').value.split(',').map(function(s){return s.trim();}).filter(Boolean),
+    isbn: document.getElementById('resIsbn').value.trim(),
+    publisher: document.getElementById('resPublisher').value.trim(),
+    description: document.getElementById('resDescription').value.trim()
+  };
+
+  if (editingId) {
+    var r = records.find(function(x) { return x.id === editingId; });
+    if (r) {
+      Object.assign(r, data);
+      r.history.push({action: 'Record edited by Dr. Walsh', date: nowStr()});
+    }
+    showToast('Record updated', 'success');
+    addNotification('info', 'Record "' + title + '" updated');
+  } else {
+    var newId = Math.max.apply(null, records.map(function(r) { return r.id; }).concat([0])) + 1;
+    var newRecord = { id: newId, files: [], history: [{action: 'Record created by Dr. Walsh', date: nowStr()}], ai: {suggestedSubjects: ['AI Pending'], confidence: 0} };
+    Object.assign(newRecord, data);
+    records.unshift(newRecord);
+    showToast('Resource added successfully', 'success');
+    addNotification('success', 'New resource added: "' + title + '"');
+  }
+  saveToStorage();
+  closeResourceModal();
+  renderAll();
+}
+
+function duplicateRecord(id) {
+  var r = records.find(function(x) { return x.id === id; });
+  if (!r) return;
+  var newId = Math.max.apply(null, records.map(function(r) { return r.id; }).concat([0])) + 1;
+  var copy = JSON.parse(JSON.stringify(r));
+  copy.id = newId;
+  copy.title = r.title + ' (Copy)';
+  copy.status = 'Draft';
+  copy.history = [{action: 'Duplicated from record #' + id, date: nowStr()}];
+  records.unshift(copy);
+  saveToStorage();
+  renderAll();
+  showToast('Record duplicated', 'success');
+}
+
+function deleteRecord(id) {
+  if (!confirm('Delete this record?')) return;
+  records = records.filter(function(r) { return r.id !== id; });
+  selectedIds.delete(id);
+  saveToStorage();
+  renderAll();
+  showToast('Record deleted', 'success');
+}
+
+function renderCollection() { applyFilters(); }
+
+function renderCatalogingPage() {
+  var uncataloged = records.filter(function(r) { return r.status === 'Uncataloged'; });
+  var cataloged = records.filter(function(r) { return r.status === 'Cataloged'; });
+  var drafts = records.filter(function(r) { return r.status === 'Draft'; });
+
+  document.getElementById('catalogingCards').innerHTML =
+    '<div class="cataloging-card data-filter-catalog" data-status="Uncataloged"><div class="card-count">' + uncataloged.length + '</div><h4 style="margin-top:8px">Uncataloged</h4><p>Records awaiting cataloging and metadata enrichment</p></div>' +
+    '<div class="cataloging-card"><div class="card-count" style="color:var(--green)">' + cataloged.length + '</div><h4 style="margin-top:8px">Cataloged</h4><p>Fully cataloged records with complete metadata</p></div>' +
+    '<div class="cataloging-card"><div class="card-count" style="color:var(--yellow)">' + drafts.length + '</div><h4 style="margin-top:8px">Drafts</h4><p>In-progress records that need completion</p></div>';
+
+  renderCatalogingTable(uncataloged);
+}
+
+function renderCatalogingTable(list) {
+  var tbody = document.getElementById('catalogingTableBody');
+  if (!list || !list.length) {
+    tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><h4>All records are cataloged!</h4><p>No uncataloged records found</p></div></td></tr>';
+    return;
+  }
+  var html = '';
+  for (var i = 0; i < list.length; i++) {
+    var r = list[i];
+    html += '<tr>' +
+      '<td><span class="title-text data-view" data-id="' + r.id + '">' + esc(r.title) + '</span></td>' +
+      '<td>' + esc(r.author) + '</td>' +
+      '<td>' + getTypeTag(r.type) + '</td>' +
+      '<td>' + getSourceBadge(r.source) + '</td>' +
+      '<td style="font-size:12px;color:var(--text-muted)">' + formatDate(r.history[0] ? r.history[0].date : '') + '</td>' +
+      '<td><div class="row-actions">' +
+        '<button class="row-action-btn data-catalog" data-id="' + r.id + '" title="Catalog" style="color:var(--purple-600)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></button>' +
+        '<button class="row-action-btn data-edit" data-id="' + r.id + '" title="Edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>' +
+      '</div></td></tr>';
+  }
+  tbody.innerHTML = html;
+}
+
+function filterCatalogingTable(status) {
+  var filtered = records.filter(function(r) { return r.status === status; });
+  renderCatalogingTable(filtered);
+}
+
+var catalogingRecordId = null;
+
+function startCataloging(id) {
+  var r = records.find(function(x) { return x.id === id; });
+  if (!r) return;
+  catalogingRecordId = id;
+  document.getElementById('catalogingModalTitle').textContent = 'Catalog: ' + r.title;
+
+  var catOpts = ['Science','Humanities','Technology','Medicine','Engineering','Arts','Social Sciences'];
+  var langOpts = ['English','French','Spanish','German','Chinese','Japanese'];
+  var catSel = '<select class="form-select" id="catCategory">';
+  for (var ci = 0; ci < catOpts.length; ci++) catSel += '<option' + (r.category === catOpts[ci] ? ' selected' : '') + '>' + catOpts[ci] + '</option>';
+  catSel += '</select>';
+  var langSel = '<select class="form-select" id="catLanguage">';
+  for (var li = 0; li < langOpts.length; li++) langSel += '<option' + (r.language === langOpts[li] ? ' selected' : '') + '>' + langOpts[li] + '</option>';
+  langSel += '</select>';
+
+  var aiSection = '';
+  if (r.ai && r.ai.suggestedSubjects && r.ai.suggestedSubjects.length) {
+    var aiBadges = '';
+    for (var ai = 0; ai < r.ai.suggestedSubjects.length; ai++) {
+      aiBadges += '<span class="badge badge-purple" style="margin:2px">' + esc(r.ai.suggestedSubjects[ai]) + '</span>';
+    }
+    aiSection = '<div class="ai-suggestion"><div class="ai-suggestion-label">AI Suggested Subjects</div><div class="ai-suggestion-text">' + aiBadges + '</div><button class="ai-apply-btn" data-aiid="' + r.id + '">Apply AI Suggestions</button></div>';
+  }
+
+  document.getElementById('catalogingModalBody').innerHTML =
+    '<div class="cataloing-status-bar"><div class="cataloing-step done"><span class="cataloing-step-dot"></span>Import</div><span class="cataloing-arrow">\u2192</span><div class="cataloing-step current"><span class="cataloing-step-dot"></span>Metadata Entry</div><span class="cataloing-arrow">\u2192</span><div class="cataloing-step"><span class="cataloing-step-dot"></span>Classification</div><span class="cataloing-arrow">\u2192</span><div class="cataloing-step"><span class="cataloing-step-dot"></span>Review</div></div>' +
+    '<div class="form-row"><div class="form-group"><label class="form-label">Title</label><input type="text" class="form-input" id="catTitle" value="' + esc(r.title) + '"></div><div class="form-group"><label class="form-label">Author</label><input type="text" class="form-input" id="catAuthor" value="' + esc(r.author) + '"></div></div>' +
+    '<div class="form-row"><div class="form-group"><label class="form-label">Category</label>' + catSel + '</div><div class="form-group"><label class="form-label">Language</label>' + langSel + '</div></div>' +
+    '<div class="form-group"><label class="form-label">Subjects</label><input type="text" class="form-input" id="catSubjects" value="' + esc(r.subjects.join(', ')) + '" placeholder="Comma-separated subjects"></div>' +
+    '<div class="form-group"><label class="form-label">Publisher</label><input type="text" class="form-input" id="catPublisher" value="' + esc(r.publisher || '') + '"></div>' +
+    '<div class="form-group"><label class="form-label">ISBN/ISSN</label><input type="text" class="form-input" id="catIsbn" value="' + esc(r.isbn || '') + '"></div>' +
+    '<div class="form-group"><label class="form-label">Description</label><textarea class="form-textarea" id="catDescription">' + esc(r.description || '') + '</textarea></div>' +
+    aiSection;
+
+  document.getElementById('catalogingModal').classList.add('show');
+}
+
+function closeCatalogingModal() { document.getElementById('catalogingModal').classList.remove('show'); catalogingRecordId = null; }
+
+function completeCataloging() {
+  if (!catalogingRecordId) return;
+  var r = records.find(function(x) { return x.id === catalogingRecordId; });
+  if (!r) return;
+  r.title = document.getElementById('catTitle').value.trim() || r.title;
+  r.author = document.getElementById('catAuthor').value.trim() || r.author;
+  r.category = document.getElementById('catCategory').value;
+  r.language = document.getElementById('catLanguage').value;
+  r.subjects = document.getElementById('catSubjects').value.split(',').map(function(s){return s.trim();}).filter(Boolean);
+  r.publisher = document.getElementById('catPublisher').value.trim();
+  r.isbn = document.getElementById('catIsbn').value.trim();
+  r.description = document.getElementById('catDescription').value.trim();
+  r.status = 'Cataloged';
+  r.history.push({action: 'Cataloged by Mo3taz Ahmed', date: nowStr()});
+  saveToStorage();
+  closeCatalogingModal();
+  renderAll();
+  showToast('"' + r.title + '" has been cataloged', 'success');
+  addNotification('success', 'Record cataloged: "' + r.title + '"');
+}
+
+function runAICataloging() {
+  showToast('Running AI cataloging on uncataloged records...', 'info');
+  setTimeout(function() {
+    var uncataloged = records.filter(function(r) { return r.status === 'Uncataloged'; });
+    var catSugg = {
+      Science: ['Natural Sciences','Research','Academic'],
+      Humanities: ['Literature','History','Philosophy'],
+      Technology: ['Computer Science','Engineering','Innovation'],
+      Medicine: ['Health','Medical Research','Clinical'],
+      Engineering: ['Applied Sciences','Design','Development'],
+      Arts: ['Creative','Visual','Performing'],
+      'Social Sciences': ['Sociology','Psychology','Economics']
+    };
+    uncataloged.forEach(function(r) {
+      r.ai = r.ai || {};
+      var suggestions = catSugg[r.category] || ['General'];
+      r.ai.suggestedSubjects = r.subjects.concat(suggestions);
+      r.ai.confidence = 0.8 + Math.random() * 0.15;
+      r.history.push({action: 'AI suggestions generated', date: nowStr()});
+    });
+    saveToStorage();
+    renderAll();
+    showToast('AI processing complete for ' + uncataloged.length + ' records', 'success');
+    addNotification('success', 'AI cataloging completed for ' + uncataloged.length + ' records');
+  }, 2000);
+}
+
+function exportAll(format) {
+  var data = getFilteredRecords();
+  if (format === 'json') {
+    var json = JSON.stringify(data, null, 2);
+    downloadFile(json, 'lumina-collection.json', 'application/json');
+  } else {
+    var xml = '<?xml version="1.0" encoding="UTF-8"?>\n<collection>\n';
+    for (var i = 0; i < data.length; i++) {
+      var r = data[i];
+      xml += '  <record>\n';
+      var keys = Object.keys(r);
+      for (var k = 0; k < keys.length; k++) {
+        var key = keys[k];
+        var val = r[key];
+        if (Array.isArray(val)) xml += '    <' + key + '>' + esc(val.join('; ')) + '</' + key + '>\n';
+        else if (typeof val === 'object' && val !== null) xml += '    <' + key + '>' + esc(JSON.stringify(val)) + '</' + key + '>\n';
+        else xml += '    <' + key + '>' + esc(String(val)) + '</' + key + '>\n';
+      }
+      xml += '  </record>\n';
+    }
+    xml += '</collection>';
+    downloadFile(xml, 'lumina-collection.xml', 'application/xml');
+  }
+  showToast('Exported ' + data.length + ' records as ' + format.toUpperCase(), 'success');
+  addNotification('success', 'Export completed: ' + data.length + ' records in ' + format.toUpperCase());
+}
+
+function downloadFile(content, filename, type) {
+  var blob = new Blob([content], {type: type});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = filename; a.click();
+  URL.revokeObjectURL(url);
+}
+
+function handleGlobalSearch(val) {
+  if (!val.trim()) return;
+  navigateTo('collection');
+  document.getElementById('collectionSearch').value = val;
+  applyFilters();
+}
+
+function renderNotifications() {
+  var body = document.getElementById('notifBody');
+  if (!notifications.length) {
+    body.innerHTML = '<div style="padding:24px;text-align:center;color:var(--text-muted);font-size:13px">No notifications</div>';
+    document.getElementById('notifDot').style.display = 'none';
+    return;
+  }
+  var unread = notifications.filter(function(n) { return !n.read; }).length;
+  document.getElementById('notifDot').style.display = unread ? 'block' : 'none';
+  var html = '';
+  for (var i = 0; i < notifications.length; i++) {
+    var n = notifications[i];
+    var iconSvg = n.type === 'success' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>' :
+                 n.type === 'warning' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>' :
+                 '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>';
+    html += '<div class="notif-item' + (n.read ? '' : ' unread') + '" data-notif-id="' + n.id + '">' +
+      '<div class="notif-icon ' + n.type + '">' + iconSvg + '</div>' +
+      '<div class="notif-content"><div class="notif-text">' + esc(n.text) + '</div><div class="notif-time">' + n.time + '</div></div></div>';
+  }
+  body.innerHTML = html;
+}
+
+function markNotifRead(id) {
+  for (var i = 0; i < notifications.length; i++) {
+    if (notifications[i].id === id) { notifications[i].read = true; break; }
+  }
+  renderNotifications();
+  saveToStorage();
+}
+
+function clearNotifications() {
+  notifications = [];
+  renderNotifications();
+  saveToStorage();
+  showToast('Notifications cleared', 'info');
+}
+
+function addNotification(type, text) {
+  notifications.unshift({id: Date.now(), type: type, text: text, time: 'Just now', read: false});
+  if (notifications.length > 20) notifications = notifications.slice(0, 20);
+  renderNotifications();
+  saveToStorage();
+}
+
+function toggleNotifPanel() {
+  document.getElementById('notifPanel').classList.toggle('show');
+  document.getElementById('userDropdown').classList.remove('show');
+}
+
+function toggleUserMenu() {
+  document.getElementById('userDropdown').classList.toggle('show');
+  document.getElementById('notifPanel').classList.remove('show');
+}
+
+function showToast(msg, type) {
+  var c = document.getElementById('toastContainer');
+  var t = document.createElement('div');
+  t.className = 'toast toast-' + (type || 'info');
+  var icons = {
+    success: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>',
+    error: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
+    warning: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>'
+  };
+  t.innerHTML = '<span class="toast-icon">' + (icons[type] || icons.info) + '</span><span class="toast-msg">' + msg + '</span>';
+  c.appendChild(t);
+  setTimeout(function() { t.classList.add('removing'); setTimeout(function() { t.remove(); }, 300); }, 3500);
+}
+
+function renderAll() {
+  renderDashboard();
+  renderCollection();
+  renderCatalogingPage();
+  updateBadges();
+}
+
+function init() {
+  loadFromStorage();
+  if (records.length === 0) {
+    records = JSON.parse(JSON.stringify(MOCK_RECORDS));
+    saveToStorage();
+  }
+  filteredRecords = records.slice();
+  renderDashboard();
+  renderCollection();
+  renderCatalogingPage();
+  renderNotifications();
+  updateBadges();
+  bindEvents();
+}
+
+function bindEvents() {
+  // Sidebar navigation
+  var navItems = document.querySelectorAll('.nav-item');
+  for (var i = 0; i < navItems.length; i++) {
+    navItems[i].addEventListener('click', function(e) {
+      e.preventDefault();
+      var page = this.getAttribute('data-page');
+      if (page) navigateTo(page);
+    });
+  }
+
+  // Global search
+  document.getElementById('globalSearch').addEventListener('input', function() {
+    handleGlobalSearch(this.value);
+  });
+
+  // Collection search
+  document.getElementById('collectionSearch').addEventListener('input', function() {
+    currentPage = 1;
+    applyFilters();
+  });
+
+  // Filter toggle
+  document.getElementById('filterToggle').addEventListener('click', toggleFilterPanel);
+
+  // Clear filters
+  document.getElementById('clearFiltersBtn').addEventListener('click', clearFilters);
+
+  // Apply filters
+  document.getElementById('applyFiltersBtn').addEventListener('click', function() {
+    currentPage = 1;
+    applyFilters();
+  });
+
+  // Select all checkbox
+  document.getElementById('selectAll').addEventListener('change', toggleSelectAll);
+
+  // Quick actions - Dashboard
+  document.getElementById('addResourceBtn').addEventListener('click', openAddResourceModal);
+  document.getElementById('browseCollectionBtn').addEventListener('click', function() { navigateTo('collection'); });
+  document.getElementById('startCatalogingBtn').addEventListener('click', function() { navigateTo('cataloging'); });
+  document.getElementById('exportJsonBtn').addEventListener('click', function() { exportAll('json'); });
+  document.getElementById('exportXmlBtn').addEventListener('click', function() { exportAll('xml'); });
+  document.getElementById('viewAllBtn').addEventListener('click', function() { navigateTo('collection'); });
+
+  // Quick actions - Collection
+  document.getElementById('addResourceBtn2').addEventListener('click', openAddResourceModal);
+  document.getElementById('exportBtn').addEventListener('click', function() { exportAll('json'); });
+
+  // Quick actions - Cataloging
+  document.getElementById('catalogingAddBtn').addEventListener('click', openAddResourceModal);
+  document.getElementById('aiCatalogBtn').addEventListener('click', runAICataloging);
+
+  // MARC-BF back button
+  document.getElementById('marcBackBtn').addEventListener('click', function() { navigateTo('dashboard'); });
+
+  // Bulk actions
+  document.getElementById('bulkCatBtn').addEventListener('click', function() { openBulkModal('categorize'); });
+  document.getElementById('bulkStatusBtn').addEventListener('click', function() { openBulkModal('status'); });
+  document.getElementById('bulkDelBtn').addEventListener('click', function() { openBulkModal('delete'); });
+  document.getElementById('bulkClearBtn').addEventListener('click', clearSelection);
+
+  // Bulk modal
+  document.getElementById('bulkModalClose').addEventListener('click', closeBulkModal);
+  document.getElementById('bulkModalCancel').addEventListener('click', closeBulkModal);
+  document.getElementById('bulkModalConfirm').addEventListener('click', confirmBulkAction);
+  document.getElementById('bulkModal').addEventListener('click', function(e) {
+    if (e.target.id === 'bulkModal') closeBulkModal();
+  });
+
+  // Resource modal
+  document.getElementById('resourceModalClose').addEventListener('click', closeResourceModal);
+  document.getElementById('resourceModalCancel').addEventListener('click', closeResourceModal);
+  document.getElementById('resourceModalSave').addEventListener('click', saveResource);
+  document.getElementById('resourceModal').addEventListener('click', function(e) {
+    if (e.target.id === 'resourceModal') closeResourceModal();
+  });
+
+  // Cataloging modal
+  document.getElementById('catalogingModalClose').addEventListener('click', closeCatalogingModal);
+  document.getElementById('catalogingModalCancel').addEventListener('click', closeCatalogingModal);
+  document.getElementById('catalogingModalSave').addEventListener('click', completeCataloging);
+  document.getElementById('catalogingModal').addEventListener('click', function(e) {
+    if (e.target.id === 'catalogingModal') closeCatalogingModal();
+  });
+
+  // Detail panel
+  document.getElementById('detailOverlay').addEventListener('click', closeDetailPanel);
+  document.getElementById('detailCloseBtn').addEventListener('click', closeDetailPanel);
+
+  // Detail tabs
+  var detailTabs = document.querySelectorAll('.detail-tab');
+  for (var t = 0; t < detailTabs.length; t++) {
+    detailTabs[t].addEventListener('click', function() {
+      var tab = this.getAttribute('data-tab');
+      switchDetailTab(tab);
+    });
+  }
+
+  // Notifications
+  document.getElementById('notifBtn').addEventListener('click', toggleNotifPanel);
+  document.getElementById('clearNotifBtn').addEventListener('click', clearNotifications);
+  document.getElementById('userMenuBtn').addEventListener('click', toggleUserMenu);
+
+  // User dropdown items
+  document.getElementById('profileMenuItem').addEventListener('click', function() { showToast('Profile settings coming soon', 'info'); });
+  document.getElementById('settingsMenuItem').addEventListener('click', function() { showToast('Settings page coming soon', 'info'); });
+  document.getElementById('signOutMenuItem').addEventListener('click', function() { showToast('Logged out', 'info'); });
+
+  // Close dropdowns on outside click
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('#notifPanel') && !e.target.closest('#notifBtn')) {
+      document.getElementById('notifPanel').classList.remove('show');
+    }
+    if (!e.target.closest('#userDropdown') && !e.target.closest('#userMenuBtn')) {
+      document.getElementById('userDropdown').classList.remove('show');
+    }
+  });
+
+  // Delegation for dynamically created elements
+  var contentArea = document.querySelector('.content-area');
+
+  contentArea.addEventListener('click', function(e) {
+    var target = e.target.closest('.data-view');
+    if (target) { viewRecord(parseInt(target.getAttribute('data-id'))); return; }
+
+    target = e.target.closest('.data-edit');
+    if (target) { editRecord(parseInt(target.getAttribute('data-id'))); return; }
+
+    target = e.target.closest('.data-del');
+    if (target) { deleteRecord(parseInt(target.getAttribute('data-id'))); return; }
+
+    target = e.target.closest('.data-dup');
+    if (target) { duplicateRecord(parseInt(target.getAttribute('data-id'))); return; }
+
+    target = e.target.closest('.data-catalog');
+    if (target) { startCataloging(parseInt(target.getAttribute('data-id'))); return; }
+
+    target = e.target.closest('.row-cb');
+    if (target) { toggleSelect(parseInt(target.getAttribute('data-id'))); return; }
+
+    target = e.target.closest('.page-btn');
+    if (target && !target.disabled) { goPage(parseInt(target.getAttribute('data-page'))); return; }
+
+    target = e.target.closest('.ai-apply-btn');
+    if (target) { applyAiSubjects(parseInt(target.getAttribute('data-aiid'))); return; }
+
+    target = e.target.closest('.data-filter-catalog');
+    if (target) { filterCatalogingTable(target.getAttribute('data-status')); return; }
+  });
+
+  // Sort headers
+  var sortMap = {'sortTitle':'title','sortAuthor':'author','sortType':'type','sortCategory':'category','sortLanguage':'language','sortYear':'year','sortStatus':'status','sortAvail':'availability','sortSource':'source','sortUpdated':'updated'};
+  for (var key in sortMap) {
+    var el = document.getElementById(key);
+    if (el) el.addEventListener('click', function() { sortTable(sortMap[this.id]); });
+  }
+
+  // Filter selects
+  ['filterStatus','filterType','filterCategory','filterLanguage'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('change', function() { currentPage = 1; applyFilters(); });
+  });
+
+  // Keyboard
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      closeDetailPanel();
+      closeResourceModal();
+      closeCatalogingModal();
+      closeBulkModal();
+    }
+  });
+}
+
+init();
+</script>
+</body>
+</html>
